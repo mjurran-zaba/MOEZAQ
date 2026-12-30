@@ -2639,24 +2639,6 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       max-width: 46ch;
     }
 
-    /* 2x2 mosaic — the NOTEZ shots are square-ish one-handed screens, so a grid reads better than a strip */
-    .notez-mosaic {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      width: 100%;
-      margin-top: 12px;
-    }
-
-    .notez-mosaic .notez-preview-card {
-      padding: 4px;
-    }
-
-    .notez-mosaic .notez-preview-card img {
-      width: 100%;
-      aspect-ratio: 360 / 800;
-    }
-
     @media (max-width: 640px) {
       .notez-hero {
         padding: 14px 14px 12px;
@@ -2664,10 +2646,6 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
 
       .notez-hero-line {
         font-size: var(--t-lg);
-      }
-
-      .notez-mosaic {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -3137,7 +3115,7 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
     }
 
     .zcode-name, .notez-name, .voidtune-name,
-    .notez-hero, .notez-mosaic, .voidtune-head,
+    .notez-hero, .voidtune-head,
     .zcode-logo-card, .voidtune-logo-card,
     .zcode-tagline-card,
     .zcode-preview-strip, .notez-preview-strip, .voidtune-preview-strip,
@@ -3148,7 +3126,7 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
     }
 
     .zcode-name.revealed, .notez-name.revealed, .voidtune-name.revealed,
-    .notez-hero.revealed, .notez-mosaic.revealed, .voidtune-head.revealed,
+    .notez-hero.revealed, .voidtune-head.revealed,
     .zcode-logo-card.revealed, .voidtune-logo-card.revealed,
     .zcode-tagline-card.revealed,
     .zcode-preview-strip.revealed, .notez-preview-strip.revealed, .voidtune-preview-strip.revealed,
@@ -3163,10 +3141,6 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
 
     .notez-hero.revealed {
       animation: projectSpawnRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-
-    .notez-mosaic.revealed {
-      animation: projectSpawnFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
     }
 
     .voidtune-head.revealed {
@@ -3203,7 +3177,7 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
 
     @media (prefers-reduced-motion: reduce) {
       .zcode-name, .notez-name, .voidtune-name,
-      .notez-hero, .notez-mosaic, .voidtune-head,
+      .notez-hero, .voidtune-head,
       .zcode-logo-card, .voidtune-logo-card,
       .zcode-tagline-card,
       .zcode-preview-strip, .notez-preview-strip, .voidtune-preview-strip,
@@ -3213,7 +3187,7 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       }
 
       .zcode-name.revealed, .notez-name.revealed, .voidtune-name.revealed,
-      .notez-hero.revealed, .notez-mosaic.revealed, .voidtune-head.revealed,
+      .notez-hero.revealed, .voidtune-head.revealed,
       .zcode-logo-card.revealed, .voidtune-logo-card.revealed,
       .zcode-tagline-card.revealed,
       .zcode-preview-strip.revealed, .notez-preview-strip.revealed, .voidtune-preview-strip.revealed,
@@ -5116,7 +5090,7 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
         <!-- Prototipe konten NOTEZ (struktur sama seperti ZCODE, belum deploy) -->
         <article class="notez-content">
           <h3 class="notez-name" id="project-title-notez"><a class="project-link-underline" href="https://github.com/mjurran-zaba/NOTEZ" target="_blank" rel="noopener">NOTEZ</a></h3>
-          <!-- NOTEZ layout: pull-quote hero (no logo card, no tagline card) + 4-up mosaic + remaining 2 shot -->
+          <!-- NOTEZ layout: pull-quote hero (no logo card, no tagline card) + 6-shot horizontal strip -->
           <div class="notez-hero">
             <span class="notez-hero-kicker">
               <img class="notez-hero-logo" src={`${baseUrl}/assets/notez/notez_logo.png`} alt="NOTEZ logo" />
@@ -5125,13 +5099,11 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
             <p class="notez-hero-line">No account. No cloud. Not even an internet permission.</p>
             <p class="notez-hero-sub">Catch ideas and to-dos before they slip away — everything stays on your phone.</p>
           </div>
-          <div class="notez-mosaic" aria-label="Preview NOTEZ">
+          <div class="notez-preview-strip" aria-label="Preview NOTEZ">
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/home-list.png`} alt="NOTEZ home list view" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/home-grid.png`} alt="NOTEZ home grid view" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/reading.png`} alt="NOTEZ reading view" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/theme-dark.png`} alt="NOTEZ theme gallery dark" loading="lazy" decoding="async" /></figure>
-          </div>
-          <div class="notez-preview-strip" aria-label="More NOTEZ previews">
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/theme-light.png`} alt="NOTEZ theme gallery light" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/music-drawer.png`} alt="NOTEZ focus music drawer" loading="lazy" decoding="async" /></figure>
           </div>
@@ -5860,7 +5832,7 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
     (function () {
       var pieces = document.querySelectorAll(
         ".zcode-name,.zcode-logo-card,.zcode-tagline-card,.zcode-preview-strip,.zcode-download-card," +
-        ".notez-name,.notez-hero,.notez-mosaic,.notez-preview-strip,.notez-download-card," +
+        ".notez-name,.notez-hero,.notez-preview-strip,.notez-download-card," +
         ".voidtune-name,.voidtune-head,.voidtune-logo-card,.voidtune-preview-strip,.voidtune-download-card,.voidtune-download-btn"
       );
       if (!pieces.length) return;
