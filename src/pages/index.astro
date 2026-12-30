@@ -1,6 +1,9 @@
 ---
 // Always meticulous in everyhthing to minimize the case
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const siteUrl = (import.meta.env.SITE || "https://mjurran-zaba.github.io").replace(/\/$/, "");
+const pageUrl = `${siteUrl}${baseUrl}/`;
+const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -18,16 +21,16 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   <!-- SEO & Social Graph (OpenGraph & Twitter Card) -->
   <meta name="description" content="For Honor, Villain doesn't born, he made">
-  <link rel="canonical" href="https://mjurran-zaba.github.io/MOEZAQ/">
+  <link rel="canonical" href={pageUrl}>
   <meta property="og:title" content="MOEZAQ – For Honor">
   <meta property="og:description" content="For Honor, Villain doesn't born, he made">
-  <meta property="og:image" content="https://mjurran-zaba.github.io/MOEZAQ/assets/shield_512.png">
-  <meta property="og:url" content="https://mjurran-zaba.github.io/MOEZAQ/">
+  <meta property="og:image" content={socialImage}>
+  <meta property="og:url" content={pageUrl}>
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MOEZAQ – For Honor">
   <meta name="twitter:description" content="For Honor, Villain doesn't born, he made">
-  <meta name="twitter:image" content="https://mjurran-zaba.github.io/MOEZAQ/assets/shield_512.png">
+  <meta name="twitter:image" content={socialImage}>
 
   <!-- PWA & Favicon: Crest Shield Logo </> -->
   <link rel="icon" type="image/png" sizes="192x192" href={`${baseUrl}/assets/shield_192.png`}>
@@ -38,13 +41,43 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   <!-- Critical Asset Preload (Web Vitals LCP Optimizer) -->
     <link rel="preload" as="image" href={`${baseUrl}/assets/bg_void_warrior.webp`} type="image/webp" fetchpriority="high">
-  <!-- Self-Hosted High Performance WOFF2 Variable Font Preload (27 KB) -->
-  <link rel="preload" href={`${baseUrl}/assets/fonts/PlusJakartaSans-Latin-Variable.woff2`} as="font" type="font/woff2" crossorigin>
-  <style is:inline set:html={`@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('${baseUrl}/assets/fonts/PlusJakartaSans-Latin-Variable.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }`} />
+  <!-- Self-Hosted WOFF2 Variable Fonts: Archivo (display/body, wdth+wght axes) + JetBrains Mono (code/labels) -->
+  <link rel="preload" href={`${baseUrl}/assets/fonts/Archivo-Latin-Variable.woff2`} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={`${baseUrl}/assets/fonts/JetBrainsMono-Latin-Variable.woff2`} as="font" type="font/woff2" crossorigin>
+  <style is:inline set:html={`@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('${baseUrl}/assets/fonts/Archivo-Latin-Variable.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('${baseUrl}/assets/fonts/JetBrainsMono-Latin-Variable.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }`} />
   <style is:global>
     :root {
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      /* Typography: Archivo (variable width 62-125% + weight 100-900) as the one display/body voice,
+         JetBrains Mono for code, version tags and small technical labels. No third family. */
+      --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+      /* Type scale — 8 steps covering the whole page. No component invents its own size. */
+      --t-2xs: 0.56rem;
+      --t-xs: 0.64rem;
+      --t-sm: 0.72rem;
+      --t-base: 0.80rem;
+      --t-md: 0.90rem;
+      --t-lg: 1rem;
+      --t-xl: 1.25rem;
+      --t-2xl: 1.55rem;
+
+      /* Radius scale — 3 steps only: control (buttons/tags), surface (cards/panels), pill (badges). */
+      --r-ctl: 8px;
+      --r-surface: 14px;
+      --r-pill: 999px;
+
+      /* Elevation — two levels, opaque-shadow only, no inset puffed edges. */
+      --elev-1: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+      --elev-2: 0 2px 4px rgba(0, 0, 0, 0.5), 0 20px 44px -12px rgba(0, 0, 0, 0.72);
+
+      /* Surfaces — solid ink panels with hairline borders. Glass is reserved for real overlays. */
+      --surface-1: #12161f;
+      --surface-2: #181d28;
+      --surface-3: #1f2533;
+      --line-1: rgba(255, 255, 255, 0.10);
+      --line-2: rgba(255, 255, 255, 0.18);
+      --accent: var(--c-accent-amber);
 
       /* Auramorphic Asli: Dark Velvet, Charcoal Slate, Warm Paper */
       --c-velvet: #26112c;
@@ -132,13 +165,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       justify-content: space-between;
       padding: 0 16px;
 
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%),
-        rgba(10, 14, 22, 0.45);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface-1);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--elev-1);
 
       opacity: 0;
       pointer-events: none;
@@ -165,19 +194,17 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       height: 4.5px;
       border-radius: 50%;
       background: #94a3b8; /* tactile metallic steel grey */
-      box-shadow:
-        inset 0.5px 0.5px 1px rgba(255, 255, 255, 0.5),
-        0 0.5px 1.5px rgba(0, 0, 0, 0.75);
+      box-shadow: none;
       flex-shrink: 0;
     }
 
     .topbar-badge {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: var(--t-2xs);
       font-weight: 700;
       color: var(--c-accent-amber);
       padding: 2px 6.5px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.28);
       letter-spacing: 0.045em;
@@ -202,7 +229,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .btn-topbar-panel {
       width: 34px;
       height: 34px;
-      border-radius: 8px;
+      border-radius: var(--r-ctl);
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
@@ -243,9 +270,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .topbar-title {
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: var(--t-base);
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: #ffffff;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
@@ -272,7 +299,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       height: 30px;
       min-width: 68px;
       padding: 0 11px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
@@ -288,12 +315,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       background:
         linear-gradient(135deg, rgba(184, 29, 66, 0.28) 0%, rgba(45, 122, 70, 0.24) 100%),
         rgba(10, 14, 22, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.45),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.28),
-        inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--elev-1);
 
       opacity: 0;
       transform: translate3d(36px, 0, 0);
@@ -335,10 +359,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .btn-topbar-back:active,
     .btn-topbar-back.is-pressed {
       transform: scale(0.92) translateY(1px);
-      box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.55),
-        inset 2px 2px 3px rgba(0, 0, 0, 0.60),
-        inset -1px -1px 2px rgba(255, 255, 255, 0.15);
+      box-shadow: var(--elev-1);
     }
 
     /*
@@ -369,7 +390,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       pointer-events: none !important;
     }
 
-
     .btn-topbar-back svg {
       width: 14px;
       height: 14px;
@@ -383,9 +403,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .btn-back-text {
       font-family: var(--font-mono);
-      font-size: 0.70rem;
+      font-size: var(--t-sm);
       font-weight: 800;
-      letter-spacing: 0.10em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: #ffffff;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
@@ -399,8 +419,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       width: 100vw;
       height: 100vh;
       background: rgba(3, 5, 8, 0.68);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       z-index: 90;
       opacity: 0;
       pointer-events: none;
@@ -430,7 +448,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       overflow-y: auto;
       background-color: rgba(9, 12, 17, 0.94);
       border-right: 1px solid rgba(229, 179, 66, 0.22);
-      box-shadow: 18px 0 48px -6px rgba(0, 0, 0, 0.90);
+      box-shadow: var(--elev-2);
     }
 
     .drawer-panel.open {
@@ -466,8 +484,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(6, 9, 14, 0.65) 100%);
     }
 
-
-
     .drawer-top-bar,
     .drawer-events-zone,
     .drawer-contact-zone,
@@ -495,17 +511,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       gap: 10px;
       padding: 6px 14px 6px 9px;
-      border-radius: 9px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%),
-        rgba(15, 20, 28, 0.90);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--r-ctl);
+      background: var(--surface-1);
       border: 1px solid rgba(229, 179, 66, 0.35);
-      box-shadow:
-        0 4px 16px -2px rgba(0, 0, 0, 0.65),
-        0 0 14px rgba(229, 179, 66, 0.12),
-        inset 1px 1px 1.5px rgba(255, 255, 255, 0.18);
+      box-shadow: var(--elev-1);
       user-select: none;
       -webkit-user-select: none;
       transition:
@@ -516,9 +525,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .drawer-crest-pill:hover {
       border-color: rgba(229, 179, 66, 0.55);
-      box-shadow:
-        0 6px 20px -2px rgba(0, 0, 0, 0.75),
-        0 0 18px rgba(229, 179, 66, 0.22);
+      box-shadow: var(--elev-2);
       transform: translateY(-1px);
     }
 
@@ -545,7 +552,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .crest-pill-title {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       font-weight: 800;
       letter-spacing: 0.11em;
       color: #ffffff;
@@ -582,16 +589,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       display: inline-flex;
       align-items: center;
       padding: 3px 8px;
-      border-radius: 4px; /* Persegi panjang dengan kurva sudut minimal 4px, tegas bukan kapsul */
+      border-radius: var(--r-ctl); /* Persegi panjang dengan kurva sudut minimal 4px, tegas bukan kapsul */
       background: rgba(12, 16, 22, 0.92);
       border: 1px solid rgba(229, 179, 66, 0.35);
-      box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.60),
-        inset 1px 1px 1px rgba(255, 255, 255, 0.12);
+      box-shadow: var(--elev-1);
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: var(--t-xs);
       font-weight: 800;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.02em;
       color: var(--c-accent-amber);
       text-transform: uppercase;
       margin-bottom: 8px;
@@ -610,7 +615,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      border-radius: 12px;
+      border-radius: var(--r-surface);
       touch-action: pan-x;
     }
 
@@ -625,14 +630,11 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       scroll-snap-align: start;
       scroll-snap-stop: always;
       position: relative;
-      border-radius: 12px;
+      border-radius: var(--r-surface);
       overflow: hidden;
       background: #05070a;
       border: 1px solid rgba(229, 179, 66, 0.24);
-      box-shadow:
-        0 10px 28px -6px rgba(0, 0, 0, 0.85),
-        0 0 16px rgba(229, 179, 66, 0.10),
-        inset 1px 1px 1.5px rgba(255, 255, 255, 0.15);
+      box-shadow: var(--elev-1);
       cursor: zoom-in;
       touch-action: manipulation;
       transition:
@@ -642,9 +644,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .drawer-slide-card:hover {
       border-color: rgba(229, 179, 66, 0.48);
-      box-shadow:
-        0 14px 34px -6px rgba(0, 0, 0, 0.90),
-        0 0 22px rgba(229, 179, 66, 0.22);
+      box-shadow: var(--elev-2);
     }
 
     .drawer-slide-card:active {
@@ -673,10 +673,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .drawer-soon-text {
       font-family: var(--font-mono);
-      font-size: 1.25rem;
+      font-size: var(--t-xl);
       font-weight: 800;
       font-style: italic; /* Tulisan miring di tengah */
-      letter-spacing: 0.22em;
+      letter-spacing: 0.06em;
       color: rgba(229, 179, 66, 0.72);
       text-shadow:
         0 0 16px rgba(229, 179, 66, 0.35),
@@ -754,9 +754,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       position: absolute;
       inset: 0;
       pointer-events: none;
-      border-radius: 12px;
+      border-radius: var(--r-surface);
       background: radial-gradient(ellipse at 50% 50%, transparent 72%, rgba(5, 7, 10, 0.18) 88%, rgba(5, 7, 10, 0.48) 100%);
-      box-shadow: inset 0 0 8px rgba(5, 7, 10, 0.30);
+      box-shadow: none;
     }
 
     /* Subtle Zoom-In Indicator Hint */
@@ -766,10 +766,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       right: 7px;
       width: 24px;
       height: 24px;
-      border-radius: 6px;
+      border-radius: var(--r-ctl);
       background: rgba(9, 12, 17, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(229, 179, 66, 0.32);
       color: var(--c-accent-amber);
       display: flex;
@@ -801,7 +799,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .drawer-comm-btn {
       flex: 1;
       height: 34px;
-      border-radius: 8px;
+      border-radius: var(--r-ctl);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #f1f5f9;
@@ -810,7 +808,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       font-weight: 600;
       letter-spacing: 0.02em;
       transition:
@@ -899,12 +897,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       width: 100%;
       max-height: 80vh;
       max-height: 80dvh;
-      border-radius: 14px;
+      border-radius: var(--r-surface);
       overflow: hidden;
       border: 1px solid rgba(229, 179, 66, 0.35);
-      box-shadow:
-        0 24px 64px -8px rgba(0, 0, 0, 0.95),
-        0 0 32px rgba(229, 179, 66, 0.18);
+      box-shadow: var(--elev-2);
       background: #05070a;
       display: flex;
       align-items: center;
@@ -923,10 +919,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .lightbox-caption {
       margin-top: 10px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       font-weight: 800;
       color: var(--c-accent-amber);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.90);
       cursor: pointer;
@@ -936,7 +932,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     @media (max-width: 480px) {
       .drawer-crest-pill {
         padding: 5px 12px 5px 8px;
-        border-radius: 8px;
+        border-radius: var(--r-ctl);
         gap: 8px;
       }
       .crest-pill-logo {
@@ -947,22 +943,22 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         height: 16px;
       }
       .crest-pill-title {
-        font-size: 0.63rem;
+        font-size: var(--t-xs);
         letter-spacing: 0.09em;
       }
       .drawer-board-card {
         margin-top: 11px;
-        border-radius: 10px;
+        border-radius: var(--r-ctl);
       }
       .drawer-board-vignette {
-        border-radius: 10px;
+        border-radius: var(--r-ctl);
       }
       .drawer-comms-row {
         margin-top: 8px;
       }
       .drawer-comm-btn {
         height: 32px;
-        font-size: 0.64rem;
+        font-size: var(--t-xs);
         gap: 5px;
       }
       .drawer-comm-btn-icon {
@@ -973,10 +969,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .drawer-bottom-caption {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       font-weight: 800;
       color: var(--c-accent-amber);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.90);
     }
@@ -1018,21 +1014,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .header-card {
       width: 100%;
       text-align: center;
-      border-radius: 18px;
+      border-radius: var(--r-surface);
       padding: 13px 20px;
       margin-bottom: 0;
 
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 14px 30px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--elev-1);
 
       opacity: 0;
       transform: translateY(-14px);
@@ -1045,8 +1034,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       opacity: 1;
       transform: translateY(0);
     }
-
-
 
     .hdr-line-1,
     .hdr-line-2 {
@@ -1070,7 +1057,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .hdr-line-1 {
-      font-size: 0.98rem;
+      font-size: var(--t-lg);
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -1080,7 +1067,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .hdr-line-2 {
-      font-size: 0.88rem;
+      font-size: var(--t-md);
       font-weight: 400;
       color: var(--c-text-secondary);
       line-height: 1.40;
@@ -1090,9 +1077,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .hdr-line-3 {
-      font-size: 0.82rem;
+      font-size: var(--t-base);
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--c-text-secondary);
       line-height: 1.35;
@@ -1155,8 +1142,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: scaleX(1);
     }
 
-
-
     main {
       margin-top: 0;
       display: flex;
@@ -1175,23 +1160,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       color: inherit;
       display: flex;
       flex-direction: column;
-      border-radius: 18px;
+      border-radius: var(--r-surface);
       touch-action: manipulation;
 
       /* Faded White Milk Glassmorphism 45% */
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-
-      box-shadow:
-        0 18px 38px -10px rgba(0, 0, 0, 0.75),
-        0 8px 18px -6px rgba(0, 0, 0, 0.55),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--elev-1);
 
       transition:
         transform 0.14s cubic-bezier(0.2, 0, 0, 1),
@@ -1203,21 +1179,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .deck-card:hover {
       transform: translateY(-3px);
       border-color: rgba(255, 255, 255, 0.38);
-      box-shadow:
-        0 24px 46px -10px rgba(0, 0, 0, 0.85),
-        0 10px 22px -6px rgba(0, 0, 0, 0.65),
-        inset 2px 2px 3.5px rgba(255, 255, 255, 0.40),
-        inset -2.5px -2.5px 6px rgba(0, 0, 0, 0.42);
+      box-shadow: var(--elev-1);
     }
 
     .deck-card:active,
     .deck-card.is-pressed {
       transform: scale(0.965) translateY(2.5px) !important;
       border-color: rgba(255, 255, 255, 0.20) !important;
-      box-shadow:
-        0 6px 14px -3px rgba(0, 0, 0, 0.85),
-        inset 3px 3px 6px rgba(0, 0, 0, 0.72),
-        inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.08) !important;
+      box-shadow: var(--elev-1);
     }
 
     .deck-card:active .item-title,
@@ -1239,7 +1208,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       background: rgba(255, 255, 255, 0.12);
       border-color: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      box-shadow: inset 0 1.5px 2.5px rgba(0, 0, 0, 0.5);
+      box-shadow: none;
       transition: transform 0.1s ease, background 0.1s ease;
     }
 
@@ -1277,8 +1246,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translate3d(0, 0, 0);
     }
 
-
-
     .grid-duo {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1310,8 +1277,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       pointer-events: auto;
     }
 
-
-
     .item-header-row {
       display: flex;
       justify-content: space-between;
@@ -1338,7 +1303,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .item-title {
-      font-size: 1.02rem;
+      font-size: var(--t-lg);
       font-weight: 800;
       letter-spacing: -0.01em;
       color: #ffffff;
@@ -1351,21 +1316,21 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .item-badge-pill {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: var(--t-xs);
       font-weight: 600;
       color: var(--c-text-muted);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.10);
       padding: 2px 7px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.12), inset -1px -1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow: none;
       transition: transform 0.12s ease, background 0.12s ease;
     }
 
     .item-preview {
-      font-size: 0.82rem;
+      font-size: var(--t-base);
       color: var(--c-text-secondary);
       line-height: 1.42;
       margin-top: 4px;
@@ -1379,7 +1344,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .item-meta {
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       color: var(--c-text-muted);
       font-family: var(--font-sans);
       margin-top: 8px;
@@ -1396,15 +1361,15 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       top: -10px;
       left: 20px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
       background: var(--c-accent-amber);
       color: #090b0e;
       padding: 2px 9px;
-      border-radius: 5px;
-      box-shadow: 0 4px 12px rgba(229, 179, 66, 0.4);
+      border-radius: var(--r-ctl);
+      box-shadow: var(--elev-1);
       opacity: 0;
       transform: translateY(5px) scale(0.92);
       pointer-events: none;
@@ -1422,21 +1387,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .footer-note-card {
       width: 100%;
       text-align: left;
-      border-radius: 16px;
+      border-radius: var(--r-surface);
       padding: 15px 18px;
       margin-top: 0;
 
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 12px 28px -6px rgba(0, 0, 0, 0.65),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.30),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--elev-1);
 
       opacity: 0;
       transform: translateY(16px);
@@ -1450,10 +1408,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translateY(0);
     }
 
-
-
     .footer-note-text {
-      font-size: 0.85rem;
+      font-size: var(--t-base);
       font-style: italic;
       color: var(--c-text-secondary);
       line-height: 1.55;
@@ -1481,31 +1437,27 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translateY(0);
     }
 
-
-
     .gh-glass-badge {
       display: inline-flex;
       align-items: center;
-      border-radius: 6px;
+      border-radius: var(--r-ctl);
       overflow: hidden;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       letter-spacing: 0.04em;
       user-select: none;
       -webkit-user-select: none;
       text-decoration: none;
       color: inherit;
-      box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--elev-1);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     .gh-glass-badge:hover {
       transform: translateY(-2px);
       border-color: rgba(255, 255, 255, 0.25);
-      box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.75);
+      box-shadow: var(--elev-2);
     }
 
     .gh-badge-key {
@@ -1590,21 +1542,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .notez-header-card {
       width: 100%;
       text-align: center;
-      border-radius: 18px;
+      border-radius: var(--r-surface);
       padding: 18px 24px;
       margin-bottom: 0;
 
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--elev-1);
 
       opacity: 0;
       transform: translateY(-28px);
@@ -1618,25 +1563,23 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translateY(0);
     }
 
-
-
     .notez-hdr-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       font-family: var(--font-mono);
-      font-size: 0.70rem;
+      font-size: var(--t-sm);
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: #ffffff;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       margin-bottom: 10px;
-      box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.2);
+      box-shadow: none;
     }
 
     .notez-hdr-badge-dot {
@@ -1648,7 +1591,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .notez-hdr-body {
-      font-size: 0.92rem;
+      font-size: var(--t-md);
       font-weight: 500;
       color: var(--c-text-primary);
       line-height: 1.62;
@@ -1683,8 +1626,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translateX(0);
     }
 
-
-
     .notez-cards-track {
       display: flex;
       gap: 12px;
@@ -1705,7 +1646,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       scroll-snap-align: start;
       min-width: 0;
       min-height: 156px;
-      border-radius: 18px;
+      border-radius: var(--r-surface);
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
@@ -1715,35 +1656,18 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       cursor: default;
 
       /* Faded White Milk Glassmorphism 45% */
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-
-      box-shadow:
-        0 14px 30px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--elev-1);
     }
 
     /* Card Leader: Pick your vibes (Faded White Milk Glassmorphism 45% + Amber Accent) */
     .notez-feat-card.card-clay-special {
       cursor: pointer;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%),
-        radial-gradient(ellipse at 85% 15%, rgba(229, 179, 66, 0.20) 0%, transparent 60%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--surface-2);
       border: 1px solid rgba(229, 179, 66, 0.38);
-      box-shadow:
-        0 20px 42px -10px rgba(0, 0, 0, 0.85),
-        0 8px 18px -4px rgba(0, 0, 0, 0.65),
-        inset 2px 2px 3.5px rgba(255, 255, 255, 0.35),
-        inset -3px -3px 6px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--elev-1);
       transition:
         transform 0.14s cubic-bezier(0.2, 0, 0, 1),
         border-color 0.14s ease,
@@ -1753,20 +1677,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .notez-feat-card.card-clay-special:hover {
       transform: translateY(-2px);
       border-color: rgba(229, 179, 66, 0.45);
-      box-shadow:
-        0 26px 48px -10px rgba(0, 0, 0, 0.92),
-        inset 3px 3px 5px rgba(255, 255, 255, 0.40),
-        inset -4px -4px 8px rgba(0, 0, 0, 0.65);
+      box-shadow: var(--elev-1);
     }
 
     .notez-feat-card.card-clay-special:active,
     .notez-feat-card.card-clay-special.is-pressed {
       transform: scale(0.965) translateY(2px) !important;
       border-color: rgba(229, 179, 66, 0.55) !important;
-      box-shadow:
-        0 8px 18px -3px rgba(0, 0, 0, 0.88),
-        inset 3.5px 3.5px 7px rgba(0, 0, 0, 0.75),
-        inset -1.5px -1.5px 3px rgba(229, 179, 66, 0.25) !important;
+      box-shadow: var(--elev-1);
     }
 
     .card-content-wrap {
@@ -1807,17 +1725,17 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .carousel-dot.active {
       width: 22px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       background: var(--c-accent-amber);
       box-shadow: 0 0 8px rgba(229, 179, 66, 0.5);
     }
 
     .carousel-swipe-hint {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: var(--t-xs);
       font-weight: 700;
       color: var(--c-text-muted);
-      letter-spacing: 0.10em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       display: flex;
       align-items: center;
@@ -1857,8 +1775,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translateY(0);
     }
 
-
-
     /* HERO ACTION CARD: DIRECT DOWNLOAD APK (FADED WHITE MILK GLASSMORPHISM 45%) */
     .notez-download-card {
       width: 100%;
@@ -1867,7 +1783,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       justify-content: space-between;
       gap: 14px;
       padding: 16px 20px;
-      border-radius: 18px;
+      border-radius: var(--r-surface);
       text-decoration: none;
       color: inherit;
       cursor: pointer;
@@ -1875,20 +1791,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       -webkit-user-select: none;
 
       /* Faded White Milk Glassmorphism 45% */
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        radial-gradient(ellipse at 10% 20%, rgba(16, 185, 129, 0.22) 0%, transparent 60%),
-        rgba(16, 22, 32, 0.45);
+      background: var(--surface-2);
+      border: 1px solid var(--line-1);
 
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-
-      box-shadow:
-        0 18px 38px -10px rgba(0, 0, 0, 0.80),
-        0 8px 18px -4px rgba(0, 0, 0, 0.60),
-        inset 2px 2px 3.5px rgba(255, 255, 255, 0.35),
-        inset -3px -3px 6px rgba(0, 0, 0, 0.50);
+      box-shadow: var(--elev-1);
 
       transition:
         transform 0.14s cubic-bezier(0.2, 0, 0, 1),
@@ -1899,18 +1805,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .notez-download-card:hover {
       transform: translateY(-2px);
       border-color: rgba(255, 255, 255, 0.35);
-      box-shadow:
-        0 24px 46px -10px rgba(0, 0, 0, 0.92),
-        inset 2.5px 2.5px 4px rgba(255, 255, 255, 0.35);
+      box-shadow: var(--elev-1);
     }
 
     .notez-download-card:active,
     .notez-download-card.is-pressed {
       transform: scale(0.965) translateY(2px) !important;
       border-color: rgba(16, 185, 129, 0.55) !important;
-      box-shadow:
-        0 8px 18px -3px rgba(0, 0, 0, 0.88),
-        inset 3.5px 3.5px 7px rgba(0, 0, 0, 0.75) !important;
+      box-shadow: var(--elev-1);
     }
 
     .dl-left-wrap {
@@ -1924,7 +1826,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .dl-icon-badge {
       width: 42px;
       height: 42px;
-      border-radius: 12px;
+      border-radius: var(--r-surface);
       background: rgba(16, 185, 129, 0.20);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
@@ -1932,7 +1834,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.25);
+      box-shadow: none;
     }
 
     .dl-icon-badge svg {
@@ -1959,7 +1861,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .dl-title {
-      font-size: 0.98rem;
+      font-size: var(--t-lg);
       font-weight: 800;
       letter-spacing: 0.02em;
       color: #ffffff;
@@ -1970,19 +1872,19 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .dl-badge-ver {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: var(--t-xs);
       font-weight: 800;
       background: rgba(229, 179, 66, 0.25);
       color: #fef08a;
       border: 1px solid rgba(229, 179, 66, 0.4);
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: var(--r-ctl);
       white-space: nowrap;
     }
 
     .dl-subtext {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       font-weight: 600;
       color: var(--c-text-muted);
       letter-spacing: 0.04em;
@@ -1993,41 +1895,34 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .dl-cta-btn {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: var(--t-sm);
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       background: var(--c-accent-emerald);
       color: #042416;
       padding: 8px 14px;
-      border-radius: 10px;
+      border-radius: var(--r-ctl);
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      box-shadow: var(--elev-1);
     }
 
     /* CARD CATATAN MANIFESTO NOTEZ (FADED WHITE MILK GLASSMORPHISM 45%) */
     .notez-manifesto-card {
       width: 100%;
       text-align: left;
-      border-radius: 16px;
+      border-radius: var(--r-surface);
       padding: 14px 18px;
 
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 12px 28px -6px rgba(0, 0, 0, 0.65),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.30),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--elev-1);
     }
 
     .notez-manifesto-text {
-      font-size: 0.84rem;
+      font-size: var(--t-base);
       font-style: italic;
       color: var(--c-text-secondary);
       line-height: 1.55;
@@ -2079,7 +1974,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       flex: 0 0 126px;
       width: 126px;
       height: 171px;
-      border-radius: 20px;
+      border-radius: var(--r-surface);
       padding: 8px; /* space tipis agar tetap elegan */
       display: flex;
       align-items: center;
@@ -2089,17 +1984,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       -webkit-user-select: none;
 
       /* Faded White Milk Glassmorphism 45% */
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--elev-1);
 
       /* Spawn Logic: Smooth Faded Zoom Out */
       opacity: 0;
@@ -2115,21 +2003,17 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: scale(1);
     }
 
-
-
     .about-photo-frame {
       width: 100%;
       height: 100%;
-      border-radius: 14px;
+      border-radius: var(--r-surface);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       background: rgba(12, 16, 22, 0.60);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.40),
-        inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--elev-1);
       position: relative;
     }
 
@@ -2139,7 +2023,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       object-fit: cover;
       object-position: center 15%;
       display: block;
-      border-radius: 13px;
+      border-radius: var(--r-surface);
     }
 
     /* HERO CARD: SLIDE TO LEFT MENDEKATI FOTO (FADED WHITE MILK GLASSMORPHISM 45%) */
@@ -2147,7 +2031,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       flex: 1;
       min-width: 0;
       min-height: 171px;
-      border-radius: 20px;
+      border-radius: var(--r-surface);
       padding: 16px 20px;
       display: flex;
       flex-direction: column;
@@ -2156,17 +2040,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       -webkit-user-select: none;
 
       /* Faded White Milk Glassmorphism 45% */
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--elev-1);
 
       /* Spawn Logic: Smooth Slide to Left */
       opacity: 0;
@@ -2182,8 +2059,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translate3d(0, 0, 0);
     }
 
-
-
     .about-hero-content {
       display: flex;
       flex-direction: column;
@@ -2195,7 +2070,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .about-hero-quote {
       margin: 0;
       padding: 0;
-      font-size: 0.86rem;
+      font-size: var(--t-md);
       font-weight: 500;
       font-style: italic;
       color: #f1f5f9;
@@ -2209,7 +2084,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       margin-top: 10px;
       text-align: right;
       font-style: italic;
-      font-size: 0.72rem;
+      font-size: var(--t-sm);
       font-weight: 500;
       color: var(--c-accent-amber);
       letter-spacing: 0.03em;
@@ -2287,10 +2162,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       min-height: 18px;
       padding: 1px 6px;
       border: 1px solid rgba(229, 179, 66, 0.25);
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       background: rgba(10, 14, 22, 0.88);
       color: #e5b342;
-      font: 700 0.58rem/1.2 var(--font-mono);
+      font-family: var(--font-mono);
+      font-size: var(--t-2xs);
+      font-weight: 700;
+      line-height: 1.2;
       letter-spacing: 0.025em;
       white-space: nowrap;
       gap: 4px;
@@ -2304,21 +2182,18 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       flex: 0 0 3.5px;
       border-radius: 50%;
       background: #94a3b8;
-      box-shadow: inset 0.5px 0.5px 1px rgba(255, 255, 255, 0.5),
-                  0 0.5px 1.5px rgba(0, 0, 0, 0.75);
+      box-shadow: none;
       animation: footer-bolt-glint 1.3s ease-out 0.6s 1 both;
     }
 
     @keyframes footer-bolt-glint {
       0%, 100% {
         background: #94a3b8;
-        box-shadow: inset 0.5px 0.5px 1px rgba(255, 255, 255, 0.5),
-                    0 0.5px 1.5px rgba(0, 0, 0, 0.75);
+        box-shadow: none;
       }
       45% {
         background: #e5b342;
-        box-shadow: inset 0.5px 0.5px 1px rgba(255, 255, 255, 0.65),
-                    0 0 5px rgba(229, 179, 66, 0.55);
+        box-shadow: none;
       }
     }
 
@@ -2337,7 +2212,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
     .about-bottom-zone::-webkit-scrollbar-thumb {
       background: rgba(229, 179, 66, 0.22);
-      border-radius: 999px;
+      border-radius: var(--r-pill);
     }
     .about-bottom-zone::-webkit-scrollbar-thumb:hover {
       background: rgba(229, 179, 66, 0.45);
@@ -2368,10 +2243,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .projects-bottom-title {
       color: #f1f5f9;
       font-family: var(--font-sans);
-      font-size: 1rem;
+      font-size: var(--t-lg);
       font-weight: 700;
-      letter-spacing: 0.35em;
-      text-indent: 0.35em;
+      letter-spacing: 0.01em;
+      text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
       margin: 0 0 14px;
     }
@@ -2396,7 +2271,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       color: #e2e8f0;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: var(--t-md);
       line-height: 1.65;
       text-align: left;
     }
@@ -2410,9 +2285,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .zcode-name {
       align-self: flex-start;
       color: #f1f5f9;
-      font-size: 1.55rem;
+      font-size: var(--t-2xl);
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.01em;
       text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
       margin: 0 0 10px;
@@ -2437,7 +2312,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .zcode-body h3 {
       color: #f1f5f9;
-      font-size: 1rem;
+      font-size: var(--t-lg);
       font-weight: 700;
       letter-spacing: 0.04em;
       margin: 24px 0 8px;
@@ -2445,7 +2320,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .zcode-body h4 {
       color: #f1f5f9;
-      font-size: 0.94rem;
+      font-size: var(--t-md);
       font-weight: 700;
       margin: 16px 0 6px;
     }
@@ -2467,48 +2342,15 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .zcode-flow,
     .zcode-code {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: var(--t-base);
       line-height: 1.55;
       background: rgba(10, 14, 22, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
+      border-radius: var(--r-surface);
       padding: 12px 14px;
       overflow-x: auto;
       white-space: pre;
       margin: 0 0 12px;
-    }
-
-    .zcode-shots {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      width: 100%;
-      margin: 6px 0 8px;
-    }
-
-    .zcode-shots figure {
-      margin: 0;
-      text-align: center;
-    }
-
-    .zcode-shots img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(10, 14, 22, 0.6);
-    }
-
-    .zcode-shots figcaption {
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-top: 6px;
-    }
-
-    @media (max-width: 640px) {
-      .zcode-shots {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     /* Prototipe revisi: isi MY PROJECTS cukup logo + ZCODE + tagline dulu */
@@ -2536,17 +2378,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       justify-content: center;
       padding: 8px;
-      border-radius: 20px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      border-radius: var(--r-surface);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .zcode-logo-card .zcode-logo {
@@ -2556,7 +2391,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       object-fit: contain;
       transform: scale(1.12);
       display: block;
-      border-radius: 14px;
+      border-radius: var(--r-surface);
       background: #262b3f;
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
@@ -2568,23 +2403,16 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       display: flex;
       align-items: center;
       padding: 16px 20px;
-      border-radius: 20px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      border-radius: var(--r-surface);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .zcode-tagline-card .zcode-tagline {
       text-align: left;
       margin: 0;
-      font-size: 1.02rem;
+      font-size: var(--t-lg);
       line-height: 1.55;
     }
 
@@ -2594,21 +2422,21 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         width: 106px;
         height: 144px;
         padding: 6px;
-        border-radius: 17px;
+        border-radius: var(--r-surface);
       }
 
       .zcode-logo-card .zcode-logo {
-        border-radius: 12px;
+        border-radius: var(--r-surface);
       }
 
       .zcode-tagline-card {
         min-height: 144px;
         padding: 12px 14px;
-        border-radius: 17px;
+        border-radius: var(--r-surface);
       }
 
       .zcode-tagline-card .zcode-tagline {
-        font-size: 0.85rem;
+        font-size: var(--t-base);
         line-height: 1.5;
       }
     }
@@ -2635,31 +2463,24 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .zcode-preview-strip::-webkit-scrollbar-thumb {
       background: rgba(212, 175, 55, 0.55);
-      border-radius: 3px;
+      border-radius: var(--r-ctl);
     }
 
     .zcode-preview-strip::-webkit-scrollbar-track {
       background: rgba(255, 255, 255, 0.06);
-      border-radius: 3px;
+      border-radius: var(--r-ctl);
     }
 
     .zcode-preview-card {
       flex: 0 0 auto;
       margin: 0;
       padding: 6px;
-      border-radius: 16px;
+      border-radius: var(--r-surface);
       scroll-snap-align: start;
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 10px 24px -8px rgba(0, 0, 0, 0.65),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .zcode-preview-card img {
@@ -2667,19 +2488,19 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       height: auto;
       aspect-ratio: 720 / 1600;
       display: block;
-      border-radius: 11px;
+      border-radius: var(--r-ctl);
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(10, 14, 22, 0.6);
     }
 
     @media (max-width: 640px) {
       .zcode-preview-card {
-        border-radius: 14px;
+        border-radius: var(--r-surface);
       }
 
       .zcode-preview-card img {
         width: min(200px, 58vw);
-        border-radius: 9px;
+        border-radius: var(--r-ctl);
       }
     }
 
@@ -2693,19 +2514,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       width: 100%;
       margin-top: 14px;
       padding: 18px 20px;
-      border-radius: 20px;
+      border-radius: var(--r-surface);
       text-decoration: none;
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -2726,28 +2540,28 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .zcode-download-title {
       color: #f1f5f9;
       font-family: var(--font-sans);
-      font-size: 1.05rem;
+      font-size: var(--t-lg);
       font-weight: 700;
-      letter-spacing: 0.35em;
-      text-indent: 0.35em;
+      letter-spacing: 0.01em;
+      text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
 
     .zcode-download-sub {
       color: #94a3b8;
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: var(--t-sm);
       letter-spacing: 0.04em;
     }
 
     @media (max-width: 640px) {
       .zcode-download-card {
-        border-radius: 17px;
+        border-radius: var(--r-surface);
         padding: 16px 14px;
       }
 
       .zcode-download-title {
-        font-size: 0.98rem;
+        font-size: var(--t-lg);
       }
     }
 
@@ -2759,7 +2573,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       color: #e2e8f0;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: var(--t-md);
       line-height: 1.65;
       text-align: left;
       margin-top: 30px;
@@ -2768,106 +2582,92 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .notez-name {
       align-self: flex-start;
       color: #f1f5f9;
-      font-size: 1.55rem;
+      font-size: var(--t-2xl);
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.01em;
       text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
       margin: 0 0 10px;
     }
 
-    .notez-showcase-row {
-      display: flex;
-      gap: 12px;
+    /* NOTEZ layout: pull-quote hero, no logo card, no tagline card. Different shape from ZCODE. */
+    .notez-hero {
       width: 100%;
-      align-items: stretch;
-      justify-content: flex-start;
-      margin-top: 6px;
+      margin-top: 4px;
+      padding: 18px 20px 16px;
+      border-left: 2px solid var(--accent);
+      background: var(--surface-1);
+      border-radius: 0 var(--r-surface) var(--r-surface) 0;
     }
 
-    .notez-logo-card {
-      flex: 0 0 126px;
-      width: 126px;
-      height: 171px;
-      display: flex;
-      overflow: hidden;
+    .notez-hero-kicker {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 8px;
-      border-radius: 20px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: var(--t-2xs);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
-    .notez-logo-card .notez-logo {
-      margin: 0;
-      width: 100%;
-      height: 100%;
+    .notez-hero-logo {
+      width: 18px;
+      height: 18px;
       object-fit: contain;
-      transform: scale(1.08);
+      border-radius: 4px;
       display: block;
-      border-radius: 14px;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .notez-tagline-card {
-      flex: 1 1 auto;
-      min-width: 0;
-      min-height: 171px;
-      display: flex;
-      align-items: center;
-      padding: 16px 20px;
-      border-radius: 20px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
-    }
-
-    .notez-tagline-card .notez-tagline {
-      text-align: left;
+    .notez-hero-line {
       margin: 0;
-      font-size: 1.02rem;
-      line-height: 1.55;
+      font-size: var(--t-xl);
+      font-weight: 800;
+      font-stretch: 90%;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .notez-hero-sub {
+      margin: 10px 0 0;
+      font-size: var(--t-base);
+      line-height: 1.5;
+      color: var(--c-text-secondary);
+      max-width: 46ch;
+    }
+
+    /* 2x2 mosaic — the NOTEZ shots are square-ish one-handed screens, so a grid reads better than a strip */
+    .notez-mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .notez-mosaic .notez-preview-card {
+      padding: 4px;
+    }
+
+    .notez-mosaic .notez-preview-card img {
+      width: 100%;
+      aspect-ratio: 360 / 800;
     }
 
     @media (max-width: 640px) {
-      .notez-logo-card {
-        flex-basis: 106px;
-        width: 106px;
-        height: 144px;
-        padding: 6px;
-        border-radius: 17px;
+      .notez-hero {
+        padding: 14px 14px 12px;
       }
 
-      .notez-logo-card .notez-logo {
-        border-radius: 12px;
+      .notez-hero-line {
+        font-size: var(--t-lg);
       }
 
-      .notez-tagline-card {
-        min-height: 144px;
-        padding: 12px 14px;
-        border-radius: 17px;
-      }
-
-      .notez-tagline-card .notez-tagline {
-        font-size: 0.85rem;
-        line-height: 1.5;
+      .notez-mosaic {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -2892,31 +2692,24 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .notez-preview-strip::-webkit-scrollbar-thumb {
       background: rgba(212, 175, 55, 0.55);
-      border-radius: 3px;
+      border-radius: var(--r-ctl);
     }
 
     .notez-preview-strip::-webkit-scrollbar-track {
       background: rgba(255, 255, 255, 0.06);
-      border-radius: 3px;
+      border-radius: var(--r-ctl);
     }
 
     .notez-preview-card {
       flex: 0 0 auto;
       margin: 0;
       padding: 6px;
-      border-radius: 16px;
+      border-radius: var(--r-surface);
       scroll-snap-align: start;
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 10px 24px -8px rgba(0, 0, 0, 0.65),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .notez-preview-card img {
@@ -2924,19 +2717,19 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       height: auto;
       aspect-ratio: 720 / 1600;
       display: block;
-      border-radius: 11px;
+      border-radius: var(--r-ctl);
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(10, 14, 22, 0.6);
     }
 
     @media (max-width: 640px) {
       .notez-preview-card {
-        border-radius: 14px;
+        border-radius: var(--r-surface);
       }
 
       .notez-preview-card img {
         width: min(200px, 58vw);
-        border-radius: 9px;
+        border-radius: var(--r-ctl);
       }
     }
 
@@ -2949,19 +2742,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       width: 100%;
       margin-top: 14px;
       padding: 18px 20px;
-      border-radius: 20px;
+      border-radius: var(--r-surface);
       text-decoration: none;
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -2982,28 +2768,28 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .notez-download-title {
       color: #f1f5f9;
       font-family: var(--font-sans);
-      font-size: 1.05rem;
+      font-size: var(--t-lg);
       font-weight: 700;
-      letter-spacing: 0.35em;
-      text-indent: 0.35em;
+      letter-spacing: 0.01em;
+      text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
 
     .notez-download-sub {
       color: #94a3b8;
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: var(--t-sm);
       letter-spacing: 0.04em;
     }
 
     @media (max-width: 640px) {
       .notez-download-card {
-        border-radius: 17px;
+        border-radius: var(--r-surface);
         padding: 16px 14px;
       }
 
       .notez-download-title {
-        font-size: 0.98rem;
+        font-size: var(--t-lg);
       }
     }
 
@@ -3015,7 +2801,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       color: #e2e8f0;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: var(--t-md);
       line-height: 1.65;
       text-align: left;
       margin-top: 30px;
@@ -3024,9 +2810,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .voidtune-name {
       align-self: flex-start;
       color: #f1f5f9;
-      font-size: 1.55rem;
+      font-size: var(--t-2xl);
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.01em;
       text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
       margin: 0 0 10px;
@@ -3050,17 +2836,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       justify-content: center;
       padding: 8px;
-      border-radius: 20px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      border-radius: var(--r-surface);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .voidtune-logo-card .voidtune-logo {
@@ -3070,36 +2849,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       object-fit: contain;
       transform: scale(1.05);
       display: block;
-      border-radius: 14px;
+      border-radius: var(--r-surface);
       background: #000000;
       border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .voidtune-tagline-card {
-      flex: 1 1 auto;
-      min-width: 0;
-      min-height: 171px;
-      display: flex;
-      align-items: center;
-      padding: 16px 20px;
-      border-radius: 20px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
-    }
-
-    .voidtune-tagline-card .voidtune-tagline {
-      text-align: left;
-      margin: 0;
-      font-size: 1.02rem;
-      line-height: 1.55;
     }
 
     @media (max-width: 640px) {
@@ -3108,22 +2860,87 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         width: 106px;
         height: 144px;
         padding: 6px;
-        border-radius: 17px;
+        border-radius: var(--r-surface);
       }
 
       .voidtune-logo-card .voidtune-logo {
-        border-radius: 12px;
+        border-radius: var(--r-surface);
+      }
+    }
+
+    /* VOIDTUNE layout: compact header bar (logo + facts), no tagline card. Third distinct shape. */
+    .voidtune-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 4px;
+      padding: 12px 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-surface);
+    }
+
+    .voidtune-head .voidtune-logo-card {
+      flex: 0 0 64px;
+      width: 64px;
+      height: 64px;
+      padding: 4px;
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-ctl);
+      background: #0b0e14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .voidtune-head .voidtune-logo-card .voidtune-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0;
+      border: none;
+      background: transparent;
+      transform: none;
+    }
+
+    .voidtune-head-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .voidtune-head-text .voidtune-tagline {
+      margin: 0;
+      font-size: var(--t-base);
+      line-height: 1.4;
+      text-align: left;
+      color: #f1f5f9;
+    }
+
+    .voidtune-head-facts {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: var(--t-2xs);
+      letter-spacing: 0.01em;
+      color: var(--c-text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .voidtune-head {
+        padding: 10px 12px;
       }
 
-      .voidtune-tagline-card {
-        min-height: 144px;
-        padding: 12px 14px;
-        border-radius: 17px;
+      .voidtune-head .voidtune-logo-card {
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
       }
 
-      .voidtune-tagline-card .voidtune-tagline {
-        font-size: 0.85rem;
-        line-height: 1.5;
+      .voidtune-head-text .voidtune-tagline {
+        font-size: var(--t-sm);
       }
     }
 
@@ -3148,31 +2965,24 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .voidtune-preview-strip::-webkit-scrollbar-thumb {
       background: rgba(212, 175, 55, 0.55);
-      border-radius: 3px;
+      border-radius: var(--r-ctl);
     }
 
     .voidtune-preview-strip::-webkit-scrollbar-track {
       background: rgba(255, 255, 255, 0.06);
-      border-radius: 3px;
+      border-radius: var(--r-ctl);
     }
 
     .voidtune-preview-card {
       flex: 0 0 auto;
       margin: 0;
       padding: 6px;
-      border-radius: 16px;
+      border-radius: var(--r-surface);
       scroll-snap-align: start;
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 10px 24px -8px rgba(0, 0, 0, 0.65),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .voidtune-preview-card img {
@@ -3180,19 +2990,19 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       height: auto;
       aspect-ratio: 720 / 1600;
       display: block;
-      border-radius: 11px;
+      border-radius: var(--r-ctl);
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(10, 14, 22, 0.6);
     }
 
     @media (max-width: 640px) {
       .voidtune-preview-card {
-        border-radius: 14px;
+        border-radius: var(--r-surface);
       }
 
       .voidtune-preview-card img {
         width: min(200px, 58vw);
-        border-radius: 9px;
+        border-radius: var(--r-ctl);
       }
     }
 
@@ -3205,34 +3015,27 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       width: 100%;
       margin-top: 14px;
       padding: 18px 20px;
-      border-radius: 20px;
+      border-radius: var(--r-surface);
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 16px 36px -8px rgba(0, 0, 0, 0.72),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .voidtune-download-title {
       color: #f1f5f9;
       font-family: var(--font-sans);
-      font-size: 1.05rem;
+      font-size: var(--t-lg);
       font-weight: 700;
-      letter-spacing: 0.35em;
-      text-indent: 0.35em;
+      letter-spacing: 0.01em;
+      text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
 
     .voidtune-download-sub {
       color: #94a3b8;
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: var(--t-sm);
       letter-spacing: 0.04em;
     }
 
@@ -3251,19 +3054,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       justify-content: center;
       gap: 3px;
       padding: 14px 18px;
-      border-radius: 18px;
+      border-radius: var(--r-surface);
       text-decoration: none;
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(16, 22, 32, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 10px 24px -8px rgba(0, 0, 0, 0.65),
-        inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.38);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -3284,37 +3080,37 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .voidtune-download-btn-title {
       color: #f1f5f9;
       font-family: var(--font-sans);
-      font-size: 0.93rem;
+      font-size: var(--t-md);
       font-weight: 700;
-      letter-spacing: 0.24em;
-      text-indent: 0.24em;
+      letter-spacing: 0.01em;
+      text-indent: 0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
 
     .voidtune-download-btn-sub {
       color: #94a3b8;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       letter-spacing: 0.01em;
     }
 
     @media (max-width: 640px) {
       .voidtune-download-card {
-        border-radius: 17px;
+        border-radius: var(--r-surface);
         padding: 16px 14px;
       }
 
       .voidtune-download-title {
-        font-size: 0.98rem;
+        font-size: var(--t-lg);
       }
 
       .voidtune-download-btn {
-        border-radius: 16px;
+        border-radius: var(--r-surface);
         padding: 13px 12px;
       }
 
       .voidtune-download-btn-title {
-        font-size: 0.86rem;
+        font-size: var(--t-md);
       }
     }
 
@@ -3341,8 +3137,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .zcode-name, .notez-name, .voidtune-name,
-    .zcode-logo-card, .notez-logo-card, .voidtune-logo-card,
-    .zcode-tagline-card, .notez-tagline-card, .voidtune-tagline-card,
+    .notez-hero, .notez-mosaic, .voidtune-head,
+    .zcode-logo-card, .voidtune-logo-card,
+    .zcode-tagline-card,
     .zcode-preview-strip, .notez-preview-strip, .voidtune-preview-strip,
     .zcode-download-card, .notez-download-card, .voidtune-download-card,
     .voidtune-download-btn {
@@ -3351,8 +3148,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .zcode-name.revealed, .notez-name.revealed, .voidtune-name.revealed,
-    .zcode-logo-card.revealed, .notez-logo-card.revealed, .voidtune-logo-card.revealed,
-    .zcode-tagline-card.revealed, .notez-tagline-card.revealed, .voidtune-tagline-card.revealed,
+    .notez-hero.revealed, .notez-mosaic.revealed, .voidtune-head.revealed,
+    .zcode-logo-card.revealed, .voidtune-logo-card.revealed,
+    .zcode-tagline-card.revealed,
     .zcode-preview-strip.revealed, .notez-preview-strip.revealed, .voidtune-preview-strip.revealed,
     .zcode-download-card.revealed, .notez-download-card.revealed, .voidtune-download-card.revealed,
     .voidtune-download-btn.revealed {
@@ -3363,11 +3161,23 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       animation: projectSpawnLeft 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
-    .zcode-logo-card.revealed, .notez-logo-card.revealed, .voidtune-logo-card.revealed {
+    .notez-hero.revealed {
+      animation: projectSpawnRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .notez-mosaic.revealed {
+      animation: projectSpawnFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
+    }
+
+    .voidtune-head.revealed {
+      animation: projectSpawnLeft 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .zcode-logo-card.revealed, .voidtune-logo-card.revealed {
       animation: projectSpawnZoom 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
-    .zcode-tagline-card.revealed, .notez-tagline-card.revealed, .voidtune-tagline-card.revealed {
+    .zcode-tagline-card.revealed {
       animation: projectSpawnRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
@@ -3393,8 +3203,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     @media (prefers-reduced-motion: reduce) {
       .zcode-name, .notez-name, .voidtune-name,
-      .zcode-logo-card, .notez-logo-card, .voidtune-logo-card,
-      .zcode-tagline-card, .notez-tagline-card, .voidtune-tagline-card,
+      .notez-hero, .notez-mosaic, .voidtune-head,
+      .zcode-logo-card, .voidtune-logo-card,
+      .zcode-tagline-card,
       .zcode-preview-strip, .notez-preview-strip, .voidtune-preview-strip,
       .zcode-download-card, .notez-download-card, .voidtune-download-card,
       .voidtune-download-btn {
@@ -3402,8 +3213,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       }
 
       .zcode-name.revealed, .notez-name.revealed, .voidtune-name.revealed,
-      .zcode-logo-card.revealed, .notez-logo-card.revealed, .voidtune-logo-card.revealed,
-      .zcode-tagline-card.revealed, .notez-tagline-card.revealed, .voidtune-tagline-card.revealed,
+      .notez-hero.revealed, .notez-mosaic.revealed, .voidtune-head.revealed,
+      .zcode-logo-card.revealed, .voidtune-logo-card.revealed,
+      .zcode-tagline-card.revealed,
       .zcode-preview-strip.revealed, .notez-preview-strip.revealed, .voidtune-preview-strip.revealed,
       .zcode-download-card.revealed, .notez-download-card.revealed, .voidtune-download-card.revealed,
       .voidtune-download-btn.revealed {
@@ -3481,7 +3293,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .about-quick-card {
       width: 100%;
       height: auto;
-      border-radius: 12px;
+      border-radius: var(--r-surface);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -3492,16 +3304,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       position: relative;
 
       /* Faded White Cloud Glassmorphism 30% */
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 100%),
-        rgba(16, 22, 32, 0.32);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      box-shadow:
-        0 8px 18px -4px rgba(0, 0, 0, 0.50),
-        inset 1px 1px 1.5px rgba(255, 255, 255, 0.26),
-        inset -1px -1px 2px rgba(0, 0, 0, 0.28);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
 
       /* Spawn Logic: Luxurious Smooth Slide to Right */
       opacity: 0;
@@ -3526,31 +3331,21 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .about-quick-card.is-sticky-dragging {
       z-index: 35 !important;
       cursor: grabbing !important;
-      box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.72) !important;
+      box-shadow: var(--elev-2) !important;
       transition: none !important;
       touch-action: none !important;
     }
 
-
-
     .about-quick-card:hover {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.10) 100%),
-        rgba(22, 30, 44, 0.42);
+      background: var(--surface-1);
       border-color: rgba(255, 255, 255, 0.36);
-      box-shadow:
-        0 10px 22px -4px rgba(0, 0, 0, 0.62),
-        0 0 12px rgba(255, 255, 255, 0.12);
+      box-shadow: var(--elev-2);
     }
 
     .about-quick-card.is-expanded {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%),
-        rgba(20, 26, 38, 0.48);
+      background: var(--surface-1);
       border-color: rgba(245, 158, 11, 0.38);
-      box-shadow:
-        0 12px 28px -4px rgba(0, 0, 0, 0.70),
-        0 0 14px rgba(245, 158, 11, 0.16);
+      box-shadow: var(--elev-2);
     }
 
     /* Baris 1: Header Selalu 1 Baris */
@@ -3568,7 +3363,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .quick-card-title {
       color: #f1f5f9;
       font-family: var(--font-sans);
-      font-size: 0.80rem;
+      font-size: var(--t-base);
       font-weight: 600;
       letter-spacing: 0.025em;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
@@ -3602,7 +3397,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       max-height: 36px !important;
       box-sizing: border-box !important;
       overflow: hidden !important;
-      box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.55) !important;
+      box-shadow: none !important;
     }
 
     .about-quick-card.is-expanded {
@@ -3729,7 +3524,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .pipe-left {
-      font-size: 0.72rem;
+      font-size: var(--t-sm);
       font-weight: 500;
       color: #f1f5f9;
       line-height: 1.35;
@@ -3743,13 +3538,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .pipe-sep {
       color: rgba(255, 255, 255, 0.25);
-      font-size: 0.65rem;
+      font-size: var(--t-xs);
       flex-shrink: 0;
       line-height: 1.35;
     }
 
     .pipe-right {
-      font-size: 0.68rem;
+      font-size: var(--t-sm);
       font-weight: 500;
       color: var(--c-accent-amber);
       line-height: 1.35;
@@ -3767,9 +3562,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .pipe-code {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: var(--t-xs);
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: var(--r-ctl);
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.28);
       color: var(--c-accent-amber);
@@ -3789,14 +3584,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .edu-school {
-      font-size: 0.72rem;
+      font-size: var(--t-sm);
       font-weight: 600;
       color: #f8fafc;
       line-height: 1.32;
     }
 
     .edu-meta {
-      font-size: 0.64rem;
+      font-size: var(--t-xs);
       color: #94a3b8;
       display: flex;
       align-items: center;
@@ -3820,7 +3615,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .achievement-tag {
-      font-size: 0.72rem;
+      font-size: var(--t-sm);
       font-weight: 600;
       letter-spacing: 0.05em;
       color: #fbbf24;
@@ -3832,7 +3627,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       flex: 0 0 calc(50% - 6px);
       width: calc(50% - 6px);
       height: auto;
-      border-radius: 18px;
+      border-radius: var(--r-surface);
       padding: 14px 16px 14px 16px;
       display: flex;
       flex-direction: column;
@@ -3841,17 +3636,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       -webkit-user-select: none;
 
       /* Faded White Cloud Glassmorphism 30% */
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%),
-        rgba(16, 22, 32, 0.30);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--surface-1);
+      border: 1px solid var(--line-1);
 
-      box-shadow:
-        0 14px 32px -8px rgba(0, 0, 0, 0.65),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.25),
-        inset -1.5px -1.5px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--elev-1);
 
       /* Spawn Logic: Smooth Slide to Left */
       opacity: 0;
@@ -3871,8 +3659,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       transform: translate3d(0, 0, 0);
     }
 
-
-
     .about-story-header {
       display: flex;
       align-items: center;
@@ -3880,50 +3666,96 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       flex-shrink: 0;
     }
 
-    .story-pill-badge {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(229, 179, 66, 0.20);
-      color: #fef08a;
-      border: 1px solid rgba(229, 179, 66, 0.40);
-      padding: 3px 8px;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-      display: inline-flex;
+    /* SIGNATURE: the one piece of the page that looks like nothing else on it —
+       a plain terminal log register, no card chrome, hairline-ruled lines, mono type. */
+    .about-story-card.about-log-card {
+      border-radius: var(--r-surface);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .about-story-header.about-log-bar {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 0;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line-1);
+      background: #0d1117;
+    }
+
+    .about-log-name {
+      font-family: var(--font-mono);
+      font-size: var(--t-2xs);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    .about-log-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .about-log-dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--c-text-muted);
+      opacity: 0.5;
+      display: block;
+    }
+
+    .about-log-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 8px 12px 10px;
+    }
+
+    .log-line {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 8px;
+      margin: 0;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--line-1);
+    }
+
+    .log-line:last-child {
+      border-bottom: none;
+    }
+
+    .log-prompt {
+      font-family: var(--font-mono);
+      font-size: var(--t-2xs);
+      font-weight: 700;
+      color: var(--c-text-muted);
+      opacity: 0.75;
+      user-select: none;
+    }
+
+    .log-text {
+      font-size: var(--t-base);
+      line-height: 1.5;
+      color: var(--c-text-primary);
+    }
+
+    .log-line-quote .log-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .log-line-quote .log-prompt {
+      color: var(--accent);
+      opacity: 1;
     }
 
     .about-story-body {
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .story-para {
-      margin: 0;
-      font-size: 0.80rem;
-      font-weight: 400;
-      color: var(--c-text-primary);
-      line-height: 1.54;
-      letter-spacing: 0.01em;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
-    }
-
-    .story-quote {
-      margin: 4px 0 0;
-      font-size: 0.82rem;
-      font-weight: 600;
-      font-style: italic;
-      color: #ffffff;
-      line-height: 1.48;
-      letter-spacing: 0.015em;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-      padding-top: 8px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.15);
     }
 
     /* FOOTER LINKS (INSTAGRAM, WHATSAPP, GMAIL) */
@@ -3942,14 +3774,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       align-items: center;
       gap: 8px;
       padding: 7px 11px;
-      border-radius: 10px;
+      border-radius: var(--r-ctl);
       text-decoration: none;
       color: #e2e8f0;
       background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--elev-1);
       transition:
         transform 0.12s ease,
         background 0.14s ease,
@@ -3980,7 +3810,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .story-link-text {
       font-family: var(--font-mono);
-      font-size: 0.70rem;
+      font-size: var(--t-sm);
       font-weight: 700;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -4005,8 +3835,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.22) 0%, transparent 75%),
         linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%),
         rgba(12, 16, 24, 0.45);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
 
       display: flex;
       flex-direction: column;
@@ -4038,21 +3866,17 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       justify-content: space-between;
       padding: 0 16px;
 
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%),
-        rgba(10, 14, 22, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--surface-1);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--elev-1);
       z-index: 20;
     }
 
     .theme-gallery-title {
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: var(--t-base);
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: #ffffff;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
@@ -4100,22 +3924,16 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .theme-thumb-box {
       width: 100%;
       height: 112px;
-      border-radius: 16px;
+      border-radius: var(--r-surface);
       position: relative;
       overflow: hidden;
       padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      border: 1px solid var(--line-1);
 
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-
-      box-shadow:
-        0 14px 28px -6px rgba(0, 0, 0, 0.70),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.22),
-        inset -2px -2px 4px rgba(0, 0, 0, 0.40);
+      box-shadow: var(--elev-1);
 
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
@@ -4123,27 +3941,26 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     .theme-card-item:hover .theme-thumb-box {
       transform: translateY(-2px);
       border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 18px 34px -6px rgba(0, 0, 0, 0.85);
+      box-shadow: var(--elev-2);
     }
 
     .mini-note-mockup {
       width: 100%;
       height: 62px;
-      border-radius: 9px;
+      border-radius: var(--r-ctl);
       padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--line-1);
+      box-shadow: var(--elev-1);
     }
 
     .mini-mockup-line-title {
       width: 48%;
       height: 5px;
-      border-radius: 3px;
+      border-radius: var(--r-ctl);
       background: rgba(255, 255, 255, 0.80);
     }
 
@@ -4162,7 +3979,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .theme-label-name {
-      font-size: 0.82rem;
+      font-size: var(--t-base);
       font-weight: 700;
       color: #ffffff;
       text-align: center;
@@ -4276,12 +4093,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         padding: 0 12px;
       }
       .topbar-title {
-        font-size: 0.77rem;
+        font-size: var(--t-base);
         letter-spacing: 0.06em;
         max-width: calc(100vw - 130px);
       }
       .topbar-badge {
-        font-size: 0.55rem;
+        font-size: var(--t-2xs);
         padding: 2px 5.5px;
         gap: 3.5px;
         letter-spacing: 0.035em;
@@ -4304,7 +4121,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         min-height: 48px;
       }
       .btn-back-text {
-        font-size: 0.65rem;
+        font-size: var(--t-xs);
       }
       .content-shell {
         padding: 53px 14px 0;
@@ -4313,17 +4130,17 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       }
       .header-card {
         padding: 12px 14px;
-        border-radius: 16px;
+        border-radius: var(--r-surface);
       }
       .divider-sep {
         margin-top: 20px;
         margin-bottom: 20px;
       }
       .hdr-line-1 {
-        font-size: 0.90rem;
+        font-size: var(--t-md);
       }
       .hdr-line-2 {
-        font-size: 0.82rem;
+        font-size: var(--t-base);
       }
       .grid-duo {
         gap: 10px;
@@ -4333,32 +4150,32 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         min-height: 142px;
       }
       .item-title {
-        font-size: 0.92rem;
+        font-size: var(--t-md);
       }
       .card-icon {
         width: 16px;
         height: 16px;
       }
       .item-preview {
-        font-size: 0.76rem;
+        font-size: var(--t-sm);
         line-height: 1.36;
       }
       .item-meta {
-        font-size: 0.64rem;
+        font-size: var(--t-xs);
         margin-top: 6px;
       }
       .footer-note-card {
         padding: 13px 15px;
       }
       .footer-note-text {
-        font-size: 0.80rem;
+        font-size: var(--t-base);
       }
       .footer-badges-wrap {
         gap: 7px;
         margin-top: 18px;
       }
       .gh-glass-badge {
-        font-size: 0.62rem;
+        font-size: var(--t-xs);
       }
       .gh-badge-key {
         padding: 3px 6px;
@@ -4369,10 +4186,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
       .notez-header-card {
         padding: 15px 16px;
-        border-radius: 16px;
+        border-radius: var(--r-surface);
       }
       .notez-hdr-body {
-        font-size: 0.84rem;
+        font-size: var(--t-base);
         line-height: 1.52;
       }
 
@@ -4381,24 +4198,24 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         padding: 12px 13px;
       }
       .notez-feat-card .item-title {
-        font-size: 0.92rem;
+        font-size: var(--t-md);
       }
       .notez-feat-card .item-preview {
-        font-size: 0.75rem;
+        font-size: var(--t-sm);
         line-height: 1.34;
       }
       .notez-feat-card .item-meta {
-        font-size: 0.62rem;
+        font-size: var(--t-xs);
       }
 
       .notez-download-card {
         padding: 13px 15px;
       }
       .dl-title {
-        font-size: 0.88rem;
+        font-size: var(--t-md);
       }
       .dl-cta-btn {
-        font-size: 0.68rem;
+        font-size: var(--t-sm);
         padding: 6px 10px;
       }
 
@@ -4406,31 +4223,31 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         height: 100px;
       }
       .theme-label-name {
-        font-size: 0.76rem;
+        font-size: var(--t-sm);
       }
 
       .about-photo-card {
         flex: 0 0 106px;
         width: 106px;
         height: 144px;
-        border-radius: 17px;
+        border-radius: var(--r-surface);
         padding: 6px;
       }
       .about-photo-frame {
-        border-radius: 12px;
+        border-radius: var(--r-surface);
       }
       .about-hero-card {
         min-height: 144px;
         padding: 12px 14px;
-        border-radius: 17px;
+        border-radius: var(--r-surface);
       }
       .about-hero-quote {
-        font-size: 0.74rem;
+        font-size: var(--t-sm);
         line-height: 1.38;
       }
       .about-hero-author {
         margin-top: 7px;
-        font-size: 0.64rem;
+        font-size: var(--t-xs);
       }
       .drawer-panel {
         width: min(300px, 78vw);
@@ -4454,7 +4271,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         touch-action: none;
       }
       .about-quick-card {
-        border-radius: 10px;
+        border-radius: var(--r-ctl);
       }
       .about-quick-card:not(.is-expanded) {
         height: 32px !important;
@@ -4473,7 +4290,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         min-height: 32px;
       }
       .quick-card-title {
-        font-size: 0.72rem;
+        font-size: var(--t-sm);
       }
       .quick-card-chevron {
         width: 11px;
@@ -4484,49 +4301,37 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         gap: 5px;
       }
       .pipe-left {
-        font-size: 0.66rem;
+        font-size: var(--t-xs);
         word-break: normal;
         overflow-wrap: normal;
         hyphens: none;
       }
       .pipe-sep {
-        font-size: 0.60rem;
+        font-size: var(--t-2xs);
       }
       .pipe-right {
-        font-size: 0.62rem;
+        font-size: var(--t-xs);
         max-width: 65%;
       }
       .pipe-code {
-        font-size: 0.58rem;
+        font-size: var(--t-2xs);
         padding: 1px 4px;
       }
       .edu-school {
-        font-size: 0.66rem;
+        font-size: var(--t-xs);
       }
       .edu-meta {
-        font-size: 0.60rem;
+        font-size: var(--t-2xs);
       }
       .achievement-tag {
-        font-size: 0.66rem;
+        font-size: var(--t-xs);
       }
       .about-story-card {
         flex: 0 0 calc(50% - 4px);
         width: calc(50% - 4px);
         height: auto;
         padding: 11px 12px 12px 12px;
-        border-radius: 15px;
-      }
-      .story-pill-badge {
-        font-size: 0.52rem;
-        padding: 2px 7px;
-      }
-      .story-para {
-        font-size: 0.70rem;
-        line-height: 1.40;
-      }
-      .story-quote {
-        font-size: 0.72rem;
-        line-height: 1.38;
+        border-radius: var(--r-surface);
       }
       .about-story-links {
         margin-top: 8px;
@@ -4542,56 +4347,46 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         height: 11px;
       }
       .story-link-text {
-        font-size: 0.62rem;
+        font-size: var(--t-xs);
       }
     }
 
     /*
-      SMOKED OBSIDIAN ACRYLIC GLASS (PERMANEN: TAMPILAN MEGAH & ULTRA SMOOTH 60 FPS)
-      Bebas beban blur kalkulasi berat sehingga rendering kartu selalu halus di semua perangkat.
+      SURFACE SYSTEM (de-slop pass)
+      One material language: solid ink panels (--surface-1/2/3) with a 1px hairline border and
+      at most two elevation levels. No backdrop blur on content surfaces, no puffed inset shadows,
+      no white-gradient "milk glass" recipe repeated on every card. Blur is reserved for the two
+      real overlays (drawer scrim, lightbox scrim).
     */
-    .header-card,
     .deck-card,
-    .drawer-glass-card,
     .footer-note-card,
-    .github-badge-glass,
+    .about-story-card,
+    .about-quick-card,
     .about-photo-card,
-    .about-hero-card,
-    .about-story-card,
-    .about-quick-card,
-    .notez-feature-card,
-    .notez-hdr-card,
-    .notez-stat-pill,
-    .notez-bottom-action-card,
-    .topbar-44,
-    .drawer-panel {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
+    .header-card,
+    .about-hero-card {
+      background: var(--surface-1) !important;
+      border: 1px solid var(--line-1) !important;
+      box-shadow: none !important;
     }
 
-    .deck-card,
-    .about-story-card,
-    .about-quick-card,
-    .about-hero-card,
-    .footer-note-card {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%),
-        rgba(10, 14, 22, 0.88) !important;
-      border-color: rgba(255, 255, 255, 0.22) !important;
-      box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.70) !important;
+    .about-quick-card:hover,
+    .story-link-item:hover {
+      background: var(--surface-2) !important;
     }
 
-    .header-card {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
-        rgba(12, 17, 26, 0.92) !important;
+    /* Nested controls inside a surface never become a second card: they stay flat, separated by
+       whitespace or a hairline, never by their own border + shadow + radius stack. */
+    .quick-pipe-item,
+    .quick-edu-item {
+      border-bottom: 1px solid var(--line-1);
     }
 
-    .about-photo-card {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%),
-        rgba(12, 17, 26, 0.88) !important;
+    .quick-pipe-item:last-child,
+    .quick-edu-item:last-child {
+      border-bottom: none;
     }
+
   </style>
 </head>
 <body>
@@ -4660,8 +4455,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       </picture>
       <div class="drawer-forge-scrim"></div>
     </div>
-
-
 
     <div class="drawer-top-bar">
       <div class="drawer-crest-pill" id="drawer-crest-pill">
@@ -5124,34 +4917,21 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         </div>
 
         <!-- KANAN: CARD BIOGRAFI RPG (LEBAR SETENGAH LAYAR) -->
-        <article class="about-story-card" id="about-story-card" aria-label="Biografi dan Perjalanan Muhammad Zaqi Prasetyo">
-          <div class="about-story-header">
-            <span class="story-pill-badge">
-              <span class="badge-bolt" aria-hidden="true"></span>
-              <span>LOG ENTRY</span>
-              <span class="badge-bolt" aria-hidden="true"></span>
-            </span>
+        <article class="about-story-card about-log-card" id="about-story-card" aria-label="Biografi dan Perjalanan Muhammad Zaqi Prasetyo">
+          <div class="about-story-header about-log-bar">
+            <span class="about-log-name">log_entry</span>
+            <span class="about-log-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
 
-          <div class="about-story-body">
-            <p class="story-para">
-              I spawned on January 22, 2001, on the Indonesia server.
-            </p>
+          <div class="about-story-body about-log-body">
+            <p class="log-line"><span class="log-prompt" aria-hidden="true">01</span><span class="log-text">I spawned on January 22, 2001, on the Indonesia server.</span></p>
 
-            <p class="story-para">
-              I finished the tutorial at 18 in an Islamic Senior High School, and along the way, I unlocked two more languages: English and Arabic. So now I speak three languages in total, with Indonesian as my first language.
-            </p>
+            <p class="log-line"><span class="log-prompt" aria-hidden="true">02</span><span class="log-text">I finished the tutorial at 18 in an Islamic Senior High School, and along the way, I unlocked two more languages: English and Arabic. So now I speak three languages in total, with Indonesian as my first language.</span></p>
 
-            <p class="story-para">
-              Right now, I'm still grinding and hunting for money to get better items, and grinding my skills in tech, Artificial Intelligence, coding fundamentals, and more.
-            </p>
+            <p class="log-line"><span class="log-prompt" aria-hidden="true">03</span><span class="log-text">Right now, I'm still grinding and hunting for money to get better items, and grinding my skills in tech, Artificial Intelligence, coding fundamentals, and more.</span></p>
 
-            <p class="story-quote">
-              My advice? &ldquo;If they can, why must it be us?&rdquo;.
-            </p>
+            <p class="log-line log-line-quote"><span class="log-prompt" aria-hidden="true">&gt;</span><span class="log-text">My advice? &ldquo;If they can, why must it be us?&rdquo;.</span></p>
           </div>
-
-
         </article>
 
       <!-- Prototipe layout (belum deploy): garis pembatas + MY PROJECTS tepat di atas footer -->
@@ -5230,19 +5010,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
             </ol>
 
             <h3>Tampilan di perangkat nyata</h3>
-            <p>Screenshot berikut berasal dari perangkat runtime <strong>INFINIX X6532C, Android 14 / API 34, userspace ARMv7 (`armeabi-v7a`)</strong>, bukan mockup.</p>
-            <div class="zcode-shots">
-              <figure><img src={`${baseUrl}/assets/zcode/splash.png`} alt="Splash ZCODE" loading="lazy" /><figcaption>Splash</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/drawer.png`} alt="Drawer ZCODE" loading="lazy" /><figcaption>Drawer</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/settings.png`} alt="Settings ZCODE" loading="lazy" /><figcaption>Settings</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/samples.png`} alt="Samples ZCODE" loading="lazy" /><figcaption>Samples</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/library.png`} alt="Library package ZCODE" loading="lazy" /><figcaption>Library</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/manual-install.png`} alt="Manual Install ZCODE" loading="lazy" /><figcaption>Manual Install</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/editor.png`} alt="Editor ZCODE" loading="lazy" /><figcaption>Editor</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/palette.png`} alt="Line and Find ZCODE" loading="lazy" /><figcaption>Line &amp; Find</figcaption></figure>
-              <figure><img src={`${baseUrl}/assets/zcode/terminal.png`} alt="Terminal ZCODE" loading="lazy" /><figcaption>Terminal</figcaption></figure>
-            </div>
-
+            <p>Screenshot di atas berasal dari perangkat runtime <strong>INFINIX X6532C, Android 14 / API 34, userspace ARMv7 (`armeabi-v7a`)</strong>, bukan mockup.</p>
+            
             <h3>Kemampuan utama</h3>
 
             <h4>Editor mobile yang benar-benar offline</h4>
@@ -5347,19 +5116,22 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
         <!-- Prototipe konten NOTEZ (struktur sama seperti ZCODE, belum deploy) -->
         <article class="notez-content">
           <h3 class="notez-name" id="project-title-notez"><a class="project-link-underline" href="https://github.com/mjurran-zaba/NOTEZ" target="_blank" rel="noopener">NOTEZ</a></h3>
-          <div class="notez-showcase-row">
-            <div class="notez-logo-card">
-              <img class="notez-logo" src={`${baseUrl}/assets/notez/notez_logo.png`} alt="NOTEZ logo" />
-            </div>
-            <div class="notez-tagline-card">
-              <p class="notez-tagline"><strong>Markdown notes for Android that stay on your phone: no account, no cloud, not even an internet permission. Catch ideas and to-dos before they slip away.</strong></p>
-            </div>
+          <!-- NOTEZ layout: pull-quote hero (no logo card, no tagline card) + 4-up mosaic + remaining 2 shot -->
+          <div class="notez-hero">
+            <span class="notez-hero-kicker">
+              <img class="notez-hero-logo" src={`${baseUrl}/assets/notez/notez_logo.png`} alt="NOTEZ logo" />
+              Markdown notes
+            </span>
+            <p class="notez-hero-line">No account. No cloud. Not even an internet permission.</p>
+            <p class="notez-hero-sub">Catch ideas and to-dos before they slip away — everything stays on your phone.</p>
           </div>
-          <div class="notez-preview-strip" aria-label="Preview NOTEZ">
+          <div class="notez-mosaic" aria-label="Preview NOTEZ">
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/home-list.png`} alt="NOTEZ home list view" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/home-grid.png`} alt="NOTEZ home grid view" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/reading.png`} alt="NOTEZ reading view" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/theme-dark.png`} alt="NOTEZ theme gallery dark" loading="lazy" decoding="async" /></figure>
+          </div>
+          <div class="notez-preview-strip" aria-label="More NOTEZ previews">
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/theme-light.png`} alt="NOTEZ theme gallery light" loading="lazy" decoding="async" /></figure>
             <figure class="notez-preview-card"><img src={`${baseUrl}/assets/notez/music-drawer.png`} alt="NOTEZ focus music drawer" loading="lazy" decoding="async" /></figure>
           </div>
@@ -5372,12 +5144,14 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
         <!-- Prototipe konten VoidTune (struktur sama seperti ZCODE/NOTEZ, download 7 varian, belum deploy) -->
         <article class="voidtune-content">
           <h3 class="voidtune-name" id="project-title-voidtune"><a class="project-link-underline" href="https://github.com/mjurran-zaba/VoidTune" target="_blank" rel="noopener">VOIDTUNE</a></h3>
-          <div class="voidtune-showcase-row">
+          <!-- VOIDTUNE layout: compact header bar (logo + facts) — no tagline card -->
+          <div class="voidtune-head">
             <div class="voidtune-logo-card">
               <img class="voidtune-logo" src={`${baseUrl}/assets/voidtune/voidtune_logo.png`} alt="VoidTune logo" />
             </div>
-            <div class="voidtune-tagline-card">
-              <p class="voidtune-tagline"><strong>The music player I use every day, forked from ArchiveTune after buffering pushed me over the edge. YouTube Music streaming, Spotify playlists, and offline downloads.</strong></p>
+            <div class="voidtune-head-text">
+              <p class="voidtune-tagline"><strong>The music player I use every day, forked from ArchiveTune after buffering pushed me over the edge.</strong></p>
+              <p class="voidtune-head-facts">YouTube Music streaming · Spotify playlists · offline downloads</p>
             </div>
           </div>
           <div class="voidtune-preview-strip" aria-label="Preview VoidTune">
@@ -5429,7 +5203,6 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
       </section>
 
       </div>
-
 
       <footer class="home-footer" aria-label="Player badges">
         <div class="home-footer-row">
@@ -6087,8 +5860,8 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
     (function () {
       var pieces = document.querySelectorAll(
         ".zcode-name,.zcode-logo-card,.zcode-tagline-card,.zcode-preview-strip,.zcode-download-card," +
-        ".notez-name,.notez-logo-card,.notez-tagline-card,.notez-preview-strip,.notez-download-card," +
-        ".voidtune-name,.voidtune-logo-card,.voidtune-tagline-card,.voidtune-preview-strip,.voidtune-download-card,.voidtune-download-btn"
+        ".notez-name,.notez-hero,.notez-mosaic,.notez-preview-strip,.notez-download-card," +
+        ".voidtune-name,.voidtune-head,.voidtune-logo-card,.voidtune-preview-strip,.voidtune-download-card,.voidtune-download-btn"
       );
       if (!pieces.length) return;
       var zone = document.getElementById("about-bottom-zone");
