@@ -4385,6 +4385,147 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       border-bottom: none;
     }
 
+    /*
+      DESKTOP / LANDSCAPE WIDE (>= 900px)
+      Halaman ini dirancang untuk HP. Di layar lebar kolom 680px + tipe 12.8px terasa kecil,
+      jadi di sini kolom dilebarkan, skala tipe dinaikkan, dan topbar diselaraskan dengan kolom.
+      Semua angka mobile (< 900px) tidak tersentuh.
+    */
+    @media (min-width: 900px) {
+      :root {
+        --t-2xs: 0.62rem;
+        --t-xs: 0.7rem;
+        --t-sm: 0.8rem;
+        --t-base: 0.92rem;
+        --t-md: 1rem;
+        --t-lg: 1.12rem;
+        --t-xl: 1.4rem;
+        --t-2xl: 1.8rem;
+      }
+
+      .content-shell {
+        max-width: 1040px;
+        padding: 71px 32px 0;
+      }
+
+      /* Topbar ikut tepi kolom konten, bukan menempel ke tepi layar */
+      .topbar-44 {
+        height: 53px;
+        padding: 0 max(32px, calc((100vw - 1040px) / 2 + 32px));
+      }
+
+      .drawer-panel {
+        width: min(380px, 78vw);
+        padding: 22px 20px;
+      }
+
+      .about-hero-row {
+        gap: 16px;
+      }
+
+      .about-photo-card {
+        flex: 0 0 156px;
+        width: 156px;
+        padding: 10px;
+      }
+
+      .about-hero-card {
+        min-height: 200px;
+        padding: 20px 24px;
+      }
+
+      .about-bottom-zone {
+        gap: 16px;
+        padding-top: 10px;
+        padding-bottom: 32px;
+      }
+
+      .about-quick-cards {
+        flex: 0 0 calc(50% - 8px);
+        width: calc(50% - 8px);
+        gap: 9px;
+      }
+
+      .about-story-card {
+        flex: 0 0 calc(50% - 8px);
+        width: calc(50% - 8px);
+        padding: 18px 20px;
+      }
+
+      .quick-card-header {
+        height: 42px;
+        min-height: 42px;
+        padding: 0 16px;
+      }
+
+      .quick-card-body-inner {
+        padding: 8px 16px 14px;
+        gap: 7px;
+      }
+
+      .projects-bottom-section {
+        padding: 34px 0 24px;
+      }
+
+      .zcode-logo-card,
+      .notez-logo-card,
+      .voidtune-logo-card {
+        flex: 0 0 156px;
+        width: 156px;
+        padding: 10px;
+      }
+
+      .zcode-tagline-card,
+      .notez-tagline-card,
+      .voidtune-tagline-card {
+        min-height: 200px;
+        padding: 20px 24px;
+      }
+
+      .zcode-showcase-row,
+      .notez-showcase-row,
+      .voidtune-showcase-row {
+        gap: 16px;
+      }
+
+      .zcode-preview-strip,
+      .notez-preview-strip,
+      .voidtune-preview-strip {
+        gap: 16px;
+        padding: 4px 4px 12px;
+      }
+
+      .zcode-preview-card img,
+      .notez-preview-card img,
+      .voidtune-preview-card img {
+        width: 260px;
+      }
+
+      .home-footer-badge {
+        font-size: var(--t-xs);
+        padding: 2px 9px;
+        min-height: 22px;
+      }
+
+      .home-footer {
+        min-height: calc(2.5 * 22px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .theme-gallery-content {
+        max-width: 1040px;
+        padding: 28px 32px 60px;
+      }
+
+      .theme-grid-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .theme-thumb-box {
+        height: 140px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -5245,9 +5386,55 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
     const bottomScrollZone = document.getElementById("about-bottom-zone");
 
     if (pinnedHeroRow && bottomScrollZone) {
-      pinnedHeroRow.addEventListener("wheel", (e) => {
-        bottomScrollZone.scrollTop += e.deltaY;
-      }, { passive: true });
+      // Wheel mouse: target utamakan strip preview horizontal (wheel vertikal -> geser kiri/kanan),
+      // lalu apa pun di dalam kolom digulir ke zona bawah. Karena `html, body { overflow: hidden }`,
+      // seluruh halaman digulir lewat zona ini — termasuk saat kursor di gutter/area kosong desktop.
+      let wheelSnapTimer = null;
+      let wheelStrip = null;
+
+      window.addEventListener("wheel", (e) => {
+        // Pinch-zoom / gesture browser jangan diambil alih
+        if (e.ctrlKey) return;
+
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        // Overlay yang sedang terbuka punya scroll sendiri (drawer / theme gallery)
+        if (target.closest(".drawer-panel, .theme-gallery-overlay, .lightbox-overlay")) return;
+
+        // Firefox melaporkan deltaMode baris (1) / halaman (2) -> samakan ke piksel
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? bottomScrollZone.clientHeight : 1;
+
+        // Strip preview horizontal: wheel vertikal -> scroll horizontal
+        const strip = target.closest(".zcode-preview-strip, .notez-preview-strip, .voidtune-preview-strip");
+        if (strip) {
+          const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+          const delta = raw * unit;
+          if (delta !== 0) {
+            // scroll-snap memaksa kartu menempel; lepas sementara supaya wheeling tidak tersendat
+            if (wheelStrip !== strip) {
+              if (wheelStrip) wheelStrip.style.scrollSnapType = "";
+              wheelStrip = strip;
+              strip.style.scrollSnapType = "none";
+            }
+            strip.scrollLeft += delta;
+            e.preventDefault();
+            clearTimeout(wheelSnapTimer);
+            wheelSnapTimer = setTimeout(() => {
+              if (wheelStrip) {
+                wheelStrip.style.scrollSnapType = "";
+                wheelStrip = null;
+              }
+            }, 220);
+          }
+          return;
+        }
+
+        // Di dalam zona scroll: biarkan perilaku native (lebih halus untuk touchpad)
+        if (target.closest("#about-bottom-zone")) return;
+
+        // Selain itu (hero, topbar, footer, gutter kosong): teruskan ke zona scroll
+        bottomScrollZone.scrollTop += e.deltaY * unit;
+      }, { passive: false });
 
       let touchStartY = 0;
       pinnedHeroRow.addEventListener("touchstart", (e) => {
