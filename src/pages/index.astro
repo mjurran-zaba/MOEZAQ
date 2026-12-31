@@ -54,7 +54,7 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
       /* Type scale — 8 steps covering the whole page. No component invents its own size. */
-      --t-2xs: 0.56rem;
+      --t-2xs: 0.60rem;
       --t-xs: 0.64rem;
       --t-sm: 0.72rem;
       --t-base: 0.80rem;
@@ -113,6 +113,12 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
+    }
+
+    /* Teks yang di-select ikut aksen amber, bukan biru bawaan browser */
+    ::selection {
+      background: rgba(229, 179, 66, 0.35);
+      color: #ffffff;
     }
 
     body {
@@ -806,6 +812,25 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       max-height: 80dvh;
       object-fit: contain;
       display: block;
+    }
+
+    /* Mode portrait: screenshot proyek (720x1600) ditampilkan setinggi mungkin
+       tanpa letterbox lebar, tetap utuh dan proporsional. */
+    .lightbox-dialog.is-portrait {
+      max-width: min(94vw, 480px);
+    }
+
+    .lightbox-dialog.is-portrait .lightbox-image-wrap {
+      width: auto;
+      max-width: 100%;
+    }
+
+    .lightbox-dialog.is-portrait .lightbox-img {
+      width: auto;
+      max-width: 100%;
+      max-height: 78vh;
+      max-height: 78dvh;
+      height: auto;
     }
 
     .lightbox-caption {
@@ -1560,12 +1585,13 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       gap: 12px;
       width: 100%;
       margin-top: 12px;
-      padding: 2px 2px 10px;
+      padding: 6px 2px 10px;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
+      scroll-padding-left: 2px;
       scrollbar-width: thin;
       scrollbar-color: rgba(212, 175, 55, 0.55) transparent;
     }
@@ -1606,6 +1632,19 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       background: var(--surface-1);
       border: 1px solid var(--line-1);
       box-shadow: var(--elev-1);
+      cursor: zoom-in;
+      transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .zcode-preview-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .zcode-preview-card:active {
+      transform: scale(0.985);
     }
 
     .zcode-preview-card::before {
@@ -1825,12 +1864,13 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       gap: 12px;
       width: 100%;
       margin-top: 12px;
-      padding: 2px 2px 10px;
+      padding: 6px 2px 10px;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
+      scroll-padding-left: 2px;
       scrollbar-width: thin;
       scrollbar-color: rgba(212, 175, 55, 0.55) transparent;
     }
@@ -1871,6 +1911,19 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       background: var(--surface-1);
       border: 1px solid var(--line-1);
       box-shadow: var(--elev-1);
+      cursor: zoom-in;
+      transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .notez-preview-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .notez-preview-card:active {
+      transform: scale(0.985);
     }
 
     .notez-preview-card::before {
@@ -2089,12 +2142,13 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       gap: 12px;
       width: 100%;
       margin-top: 12px;
-      padding: 2px 2px 10px;
+      padding: 6px 2px 10px;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
+      scroll-padding-left: 2px;
       scrollbar-width: thin;
       scrollbar-color: rgba(212, 175, 55, 0.55) transparent;
     }
@@ -2135,6 +2189,19 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       background: var(--surface-1);
       border: 1px solid var(--line-1);
       box-shadow: var(--elev-1);
+      cursor: zoom-in;
+      transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .voidtune-preview-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .voidtune-preview-card:active {
+      transform: scale(0.985);
     }
 
     .voidtune-preview-card::before {
@@ -3090,6 +3157,21 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       border-color: rgba(245, 158, 11, 0.42) !important;
     }
 
+    /* Ring fokus keyboard untuk semua kartu yang bisa di-tap (sama seperti tombol download) */
+    .about-quick-card:focus-visible {
+      outline: 2px solid var(--c-accent-amber);
+      outline-offset: 3px;
+    }
+
+    /* Kartu preview ada di dalam strip overflow-x:hidden -> ring digambar di dalam kartu
+       supaya tidak ikut terpotong. */
+    .zcode-preview-card:focus-visible,
+    .notez-preview-card:focus-visible,
+    .voidtune-preview-card:focus-visible {
+      outline: 2px solid var(--c-accent-amber);
+      outline-offset: -2px;
+    }
+
     .about-quick-card.is-sticky-dragging {
       box-shadow: var(--glass-shadow) !important;
     }
@@ -3213,6 +3295,7 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
       .voidtune-preview-strip {
         gap: 16px;
         padding: 4px 4px 12px;
+        scroll-padding-left: 4px;
       }
 
       .zcode-preview-card,
@@ -3842,15 +3925,15 @@ const socialImage = `${siteUrl}${baseUrl}/assets/shield_512.png`;
             </div>
           </div>
           <div class="zcode-preview-strip" aria-label="Preview ZCODE">
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/splash.webp")`}><img src={`${baseUrl}/assets/zcode/splash.webp`} width="720" height="1600" alt="Splash ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/drawer.webp")`}><img src={`${baseUrl}/assets/zcode/drawer.webp`} width="720" height="1600" alt="Drawer ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/settings.webp")`}><img src={`${baseUrl}/assets/zcode/settings.webp`} width="720" height="1600" alt="Settings ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/samples.webp")`}><img src={`${baseUrl}/assets/zcode/samples.webp`} width="720" height="1600" alt="Samples ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/library.webp")`}><img src={`${baseUrl}/assets/zcode/library.webp`} width="720" height="1600" alt="Library package ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/manual-install.webp")`}><img src={`${baseUrl}/assets/zcode/manual-install.webp`} width="720" height="1600" alt="Manual Install ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/editor.webp")`}><img src={`${baseUrl}/assets/zcode/editor.webp`} width="720" height="1600" alt="Editor ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/palette.webp")`}><img src={`${baseUrl}/assets/zcode/palette.webp`} width="720" height="1600" alt="Line and Find ZCODE" loading="lazy" decoding="async" /></figure>
-            <figure class="zcode-preview-card" style={`--shot: url("${baseUrl}/assets/zcode/terminal.webp")`}><img src={`${baseUrl}/assets/zcode/terminal.webp`} width="720" height="1600" alt="Terminal ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/splash.webp")`}><img src={`${baseUrl}/assets/zcode/splash.webp`} width="720" height="1600" alt="Splash ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/drawer.webp")`}><img src={`${baseUrl}/assets/zcode/drawer.webp`} width="720" height="1600" alt="Drawer ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/settings.webp")`}><img src={`${baseUrl}/assets/zcode/settings.webp`} width="720" height="1600" alt="Settings ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/samples.webp")`}><img src={`${baseUrl}/assets/zcode/samples.webp`} width="720" height="1600" alt="Samples ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/library.webp")`}><img src={`${baseUrl}/assets/zcode/library.webp`} width="720" height="1600" alt="Library package ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/manual-install.webp")`}><img src={`${baseUrl}/assets/zcode/manual-install.webp`} width="720" height="1600" alt="Manual Install ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/editor.webp")`}><img src={`${baseUrl}/assets/zcode/editor.webp`} width="720" height="1600" alt="Editor ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/palette.webp")`}><img src={`${baseUrl}/assets/zcode/palette.webp`} width="720" height="1600" alt="Line and Find ZCODE" loading="lazy" decoding="async" /></figure>
+            <figure class="zcode-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/zcode/terminal.webp")`}><img src={`${baseUrl}/assets/zcode/terminal.webp`} width="720" height="1600" alt="Terminal ZCODE" loading="lazy" decoding="async" /></figure>
           </div>
           <a class="zcode-download-card" id="zcode-download-btn" href="https://github.com/muzape28-blip/ZCODE/releases/latest" target="_blank" rel="noopener">
             <span class="zcode-download-title">DOWNLOAD</span>
@@ -3988,12 +4071,12 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
             </div>
           </div>
           <div class="notez-preview-strip" aria-label="Preview NOTEZ">
-            <figure class="notez-preview-card" style={`--shot: url("${baseUrl}/assets/notez/home-list.webp")`}><img src={`${baseUrl}/assets/notez/home-list.webp`} width="720" height="1600" alt="NOTEZ home list view" loading="lazy" decoding="async" /></figure>
-            <figure class="notez-preview-card" style={`--shot: url("${baseUrl}/assets/notez/home-grid.webp")`}><img src={`${baseUrl}/assets/notez/home-grid.webp`} width="720" height="1600" alt="NOTEZ home grid view" loading="lazy" decoding="async" /></figure>
-            <figure class="notez-preview-card" style={`--shot: url("${baseUrl}/assets/notez/reading.webp")`}><img src={`${baseUrl}/assets/notez/reading.webp`} width="720" height="1600" alt="NOTEZ reading view" loading="lazy" decoding="async" /></figure>
-            <figure class="notez-preview-card" style={`--shot: url("${baseUrl}/assets/notez/theme-dark.webp")`}><img src={`${baseUrl}/assets/notez/theme-dark.webp`} width="720" height="1600" alt="NOTEZ theme gallery dark" loading="lazy" decoding="async" /></figure>
-            <figure class="notez-preview-card" style={`--shot: url("${baseUrl}/assets/notez/theme-light.webp")`}><img src={`${baseUrl}/assets/notez/theme-light.webp`} width="720" height="1600" alt="NOTEZ theme gallery light" loading="lazy" decoding="async" /></figure>
-            <figure class="notez-preview-card" style={`--shot: url("${baseUrl}/assets/notez/music-drawer.webp")`}><img src={`${baseUrl}/assets/notez/music-drawer.webp`} width="720" height="1600" alt="NOTEZ focus music drawer" loading="lazy" decoding="async" /></figure>
+            <figure class="notez-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/notez/home-list.webp")`}><img src={`${baseUrl}/assets/notez/home-list.webp`} width="720" height="1600" alt="NOTEZ home list view" loading="lazy" decoding="async" /></figure>
+            <figure class="notez-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/notez/home-grid.webp")`}><img src={`${baseUrl}/assets/notez/home-grid.webp`} width="720" height="1600" alt="NOTEZ home grid view" loading="lazy" decoding="async" /></figure>
+            <figure class="notez-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/notez/reading.webp")`}><img src={`${baseUrl}/assets/notez/reading.webp`} width="720" height="1600" alt="NOTEZ reading view" loading="lazy" decoding="async" /></figure>
+            <figure class="notez-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/notez/theme-dark.webp")`}><img src={`${baseUrl}/assets/notez/theme-dark.webp`} width="720" height="1600" alt="NOTEZ theme gallery dark" loading="lazy" decoding="async" /></figure>
+            <figure class="notez-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/notez/theme-light.webp")`}><img src={`${baseUrl}/assets/notez/theme-light.webp`} width="720" height="1600" alt="NOTEZ theme gallery light" loading="lazy" decoding="async" /></figure>
+            <figure class="notez-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/notez/music-drawer.webp")`}><img src={`${baseUrl}/assets/notez/music-drawer.webp`} width="720" height="1600" alt="NOTEZ focus music drawer" loading="lazy" decoding="async" /></figure>
           </div>
           <a class="notez-download-card" id="notez-download-btn" href="https://github.com/mjurran-zaba/NOTEZ/releases/latest/download/NOTEZ-latest.apk" target="_blank" rel="noopener">
             <span class="notez-download-title">DOWNLOAD</span>
@@ -4014,15 +4097,15 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
             </div>
           </div>
           <div class="voidtune-preview-strip" aria-label="Preview VoidTune">
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/home.webp")`}><img src={`${baseUrl}/assets/voidtune/home.webp`} width="720" height="1600" alt="VoidTune home and Quick Picks" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/now-playing.webp")`}><img src={`${baseUrl}/assets/voidtune/now-playing.webp`} width="720" height="1600" alt="VoidTune now playing" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/library.webp")`}><img src={`${baseUrl}/assets/voidtune/library.webp`} width="720" height="1600" alt="VoidTune library" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/spotify-playlists.webp")`}><img src={`${baseUrl}/assets/voidtune/spotify-playlists.webp`} width="720" height="1600" alt="VoidTune Spotify playlists" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/artist-page.webp")`}><img src={`${baseUrl}/assets/voidtune/artist-page.webp`} width="720" height="1600" alt="VoidTune artist page" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/music-recognition.webp")`}><img src={`${baseUrl}/assets/voidtune/music-recognition.webp`} width="720" height="1600" alt="VoidTune music recognition" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/news.webp")`}><img src={`${baseUrl}/assets/voidtune/news.webp`} width="720" height="1600" alt="VoidTune news from developers" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/new-releases-ytm.webp")`}><img src={`${baseUrl}/assets/voidtune/new-releases-ytm.webp`} width="720" height="1600" alt="VoidTune new releases from YouTube Music" loading="lazy" decoding="async" /></figure>
-            <figure class="voidtune-preview-card" style={`--shot: url("${baseUrl}/assets/voidtune/new-releases-spotify.webp")`}><img src={`${baseUrl}/assets/voidtune/new-releases-spotify.webp`} width="720" height="1600" alt="VoidTune new releases from Spotify" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/home.webp")`}><img src={`${baseUrl}/assets/voidtune/home.webp`} width="720" height="1600" alt="VoidTune home and Quick Picks" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/now-playing.webp")`}><img src={`${baseUrl}/assets/voidtune/now-playing.webp`} width="720" height="1600" alt="VoidTune now playing" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/library.webp")`}><img src={`${baseUrl}/assets/voidtune/library.webp`} width="720" height="1600" alt="VoidTune library" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/spotify-playlists.webp")`}><img src={`${baseUrl}/assets/voidtune/spotify-playlists.webp`} width="720" height="1600" alt="VoidTune Spotify playlists" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/artist-page.webp")`}><img src={`${baseUrl}/assets/voidtune/artist-page.webp`} width="720" height="1600" alt="VoidTune artist page" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/music-recognition.webp")`}><img src={`${baseUrl}/assets/voidtune/music-recognition.webp`} width="720" height="1600" alt="VoidTune music recognition" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/news.webp")`}><img src={`${baseUrl}/assets/voidtune/news.webp`} width="720" height="1600" alt="VoidTune news from developers" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/new-releases-ytm.webp")`}><img src={`${baseUrl}/assets/voidtune/new-releases-ytm.webp`} width="720" height="1600" alt="VoidTune new releases from YouTube Music" loading="lazy" decoding="async" /></figure>
+            <figure class="voidtune-preview-card" tabindex="0" role="button" style={`--shot: url("${baseUrl}/assets/voidtune/new-releases-spotify.webp")`}><img src={`${baseUrl}/assets/voidtune/new-releases-spotify.webp`} width="720" height="1600" alt="VoidTune new releases from Spotify" loading="lazy" decoding="async" /></figure>
           </div>
           <div class="voidtune-download-card">
             <span class="voidtune-download-title">DOWNLOAD</span>
@@ -4496,6 +4579,8 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
       }
 
       if (lb) {
+        const dlg = lb.querySelector(".lightbox-dialog");
+        if (dlg) dlg.classList.remove("is-portrait");
         lb.classList.add("active");
         if (navigator.vibrate) navigator.vibrate(10);
       }
@@ -4511,6 +4596,47 @@ Package Engine V2 (parser, resolver, verifier, smoke test, transaksi, rollback)<
 
     window.openCommsLightbox = openCommsLightbox;
     window.closeCommsLightbox = closeCommsLightbox;
+
+    // LIGHTBOX PREVIEW PROYEK: tap kartu screenshot -> lihat utuh 1:1
+    (function setupPreviewLightbox() {
+      const cards = document.querySelectorAll(
+        ".zcode-preview-card, .notez-preview-card, .voidtune-preview-card"
+      );
+      if (!cards.length) return;
+
+      function openPreviewLightbox(card) {
+        const img = card.querySelector("img");
+        const lb = document.getElementById("lightbox-comms");
+        if (!img || !lb) return;
+
+        const dialog = lb.querySelector(".lightbox-dialog");
+        const imgWebp = document.getElementById("lightbox-source-webp");
+        const imgJpg = document.getElementById("lightbox-source-img");
+        const captionEl = document.getElementById("lightbox-caption-text");
+        const src = img.currentSrc || img.src;
+
+        if (imgWebp) imgWebp.srcset = src;
+        if (imgJpg) {
+          imgJpg.src = src;
+          imgJpg.alt = img.alt || "Preview aplikasi";
+        }
+        if (captionEl) captionEl.textContent = img.alt || "PREVIEW";
+        if (dialog) dialog.classList.add("is-portrait");
+
+        lb.classList.add("active");
+        if (navigator.vibrate) navigator.vibrate(10);
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => openPreviewLightbox(card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPreviewLightbox(card);
+          }
+        });
+      });
+    })();
 
     // DRAWER CAROUSEL SLIDE & DOTS LOGIC
     function setupDrawerCarousel() {
